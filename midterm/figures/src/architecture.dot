@@ -5,19 +5,19 @@ digraph G {
   edge  [fontname="Arial", fontsize=9.5, color="#5b6b78", arrowsize=0.7];
 
   subgraph cluster_src { label="1  DATA SOURCES  (consumed)"; style="rounded,filled"; fillcolor="#eef3f7"; color="#9fb3c3";
-    osm_api [label=<<b>openSenseMap REST API</b><br/>7 static senseBox:home (SDS011)<br/>senseBox:bike (SPS30)<br/><font point-size="9">LoRa → TTN → openSenseMap · JSON · PDDL 1.0</font>>];
-    rivm    [label=<<b>RIVM Samen Meten</b><br/>OGC SensorThings API<br/>reference NL10821, Ohnics OHN-2<br/><font point-size="9">JSON · hourly</font>>];
-    uav     [label=<<b>UAV campaign logs</b><br/>Winsen ZEHS04, ITC UAV centre<br/>4 profiles 10–45 m + bike-follow<br/><font point-size="9">CSV · restricted until agreed</font>>];
-    bag3d   [label=<<b>3DBAG LoD2.2</b><br/>buildings of the campus<br/><font point-size="9">3D Tiles / CityJSON · CC BY 4.0</font>>];
-    pdok    [label=<<b>PDOK</b><br/>AHN DTM (WCS) · BRT basemap (WMTS)<br/><font point-size="9">CC0 / CC BY 4.0</font>>];
+    osm_api [label=<<b>openSenseMap REST API</b><br/>6 static senseBox:home (SDS011)<br/>senseBox:bike (SPS30)<br/><font point-size="9">LoRaWAN → TTN → openSenseMap · PDDL 1.0</font>>];
+    rivm    [label=<<b>RIVM Samen Meten</b> (OGC SensorThings API)<br/>campus Ohnics tw-4222, tw-5004<br/><b>Luchtmeetnet API</b>: reference NL10821<br/><font point-size="9">JSON · hourly · CC BY 4.0</font>>];
+    uav     [label=<<b>Campaign files (restricted)</b><br/>ZEHS04 logger CSV + PX4 drone logs<br/>4 profiles 10–45 m + bike-follow<br/>Ohnics tw-5005 background (dashboard)>];
+    bag3d   [label=<<b>3DBAG LoD1.2</b><br/>buildings around the site<br/><font point-size="9">3D Tiles · CC BY 4.0</font>>];
+    pdok    [label=<<b>PDOK</b><br/>AHN DSM + DTM (WCS) → trees, ground<br/>BRT basemap (WMTS)<br/><font point-size="9">CC0 / CC BY 4.0</font>>];
     osmd    [label=<<b>OpenStreetMap</b><br/>cycle paths, road segments<br/><font point-size="9">Overpass · ODbL</font>>];
   }
 
   subgraph cluster_proc { label="2  PROCESSING  (Python, scheduled + per session)"; style="rounded,filled"; fillcolor="#f6f1e9"; color="#c9b99a";
     ing [label=<<b>Ingest + harmonise</b><br/>UTC time · EPSG:28992 + NAP height<br/>µg/m³ · platform + session IDs>];
-    qc  [label=<<b>Quality control (RQ1)</b><br/>flags, RH filter, co-location offsets<br/>(offsets kept as uncertainty)>];
-    krg [label=<<b>Kriging per combination</b><br/>S · S+B · S+U · S+B+U<br/>ground grid + 3D voxels (5 m)<br/>background normalisation>];
-    ind [label=<<b>Indicators I1–I8</b><br/>RMSE · kriging SD<br/>% high-uncertainty volume>];
+    qc  [label=<<b>Quality control (RQ1)</b><br/>checksums, hover stops, 5 s means<br/>RH flags · offsets kept as uncertainty>];
+    krg [label=<<b>Kriging per combination</b><br/>S · S+B · S+U · S+B+U, with meas. error<br/>ground grid + vertical adjustment<br/>at 8 levels (10–45 m)>];
+    ind [label=<<b>Indicators I1–I8</b><br/>RMSE · kriging SD · % uncertain air<br/>placement clearance>];
   }
 
   subgraph cluster_db { label="3  STORAGE"; style="rounded,filled"; fillcolor="#eef6ee"; color="#a7c4a7";
@@ -29,7 +29,7 @@ digraph G {
   }
 
   subgraph cluster_ui { label="5  USER INTERFACE"; style="rounded,filled"; fillcolor="#efeefa"; color="#aaa6d6";
-    ui [label=<<b>Web twin (CesiumJS)</b><br/>3DBAG buildings · voxel slices<br/>live sensor layer · height slider<br/>combination switch · charts>];
+    ui [label=<<b>Web twin (CesiumJS)</b><br/>trees + buildings · height levels<br/>live sensor layer · height slider<br/>combination switch · clearance check>];
   }
   ext [label=<<b>Other clients</b><br/>QGIS · dashboards · AD4GD tools<br/>AI agent (optional)>, style="rounded,dashed", fillcolor="#ffffff"];
 
@@ -40,6 +40,8 @@ digraph G {
   db -> krg [dir=both, label="read obs / write grids"];
   db -> ind [dir=both];
   pdok -> krg [label="DTM: height above ground", style=dashed];
+  pdok -> ind [label="canopy: clearance", style=dashed];
+  bag3d -> ind [style=dashed];
   osmd -> ind [label="road-segment blocks", style=dashed];
   db -> pyg;
   pyg -> ui [label="GeoJSON (HTTP)", color="#b04a4a", fontcolor="#b04a4a", penwidth=1.6];

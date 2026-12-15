@@ -1,21 +1,21 @@
 flowchart TD
   A["User question:<br/>which platform mix gives PM2.5 maps<br/>with acceptable uncertainty at ground and height?"] --> B["Indicators I1–I8<br/>(backward chaining)"]
   B --> C["Data inventory and approvals<br/>(thesis data, ITC UAV, RIVM, 3DBAG)"]
-  C --> D1["Static context<br/>3DBAG LoD2.2, AHN DTM, OSM paths"]
-  C --> D2["Campaign sessions (Dec–Feb)<br/>static + bike + UAV"]
+  C --> D1["Static context<br/>AHN trees + ground, 3DBAG LoD1.2, OSM paths"]
+  C --> D2["Test campaign 13 Nov + sessions (Dec–Feb)<br/>static + bike + UAV"]
   C --> D3["Live feeds<br/>openSenseMap nodes, RIVM NL10821"]
   D2 --> E["Harmonise: UTC time, RD New + NAP,<br/>µg/m³, platform + session IDs"]
   D3 --> E
   E --> F["QC + co-location offsets<br/>(kept as uncertainty)"]
   F --> G["Background normalisation<br/>(subtract background node)"]
   G --> H{"For each combination:<br/>S, S+B, S+U, S+B+U"}
-  H --> I["Fit variogram, krige<br/>ground grid + 3D voxels"]
-  I --> J["Validate: held-out nodes,<br/>road-segment blocks, held-out profile"]
+  H --> I["Krige ground grid (measurement error)<br/>+ vertical adjustment from UAV columns"]
+  I --> J["Validate: held-out nodes,<br/>route blocks, held-out column"]
   J --> K["Indicators I1–I7 to PostGIS"]
   D3 --> L["Hourly ingest, I8"]
   L --> M
   K --> M["pygeoapi: OGC API – Features"]
-  D1 --> N["3D scene: 3DBAG 3D Tiles + terrain"]
+  D1 --> N["3D scene: trees, buildings, terrain<br/>+ clearance check (I6)"]
   M --> O["CesiumJS web twin<br/>layers, height slider, comparison charts"]
   N --> O
   O --> P["Decision: next campaign design<br/>(where / which platform / which heights)"]

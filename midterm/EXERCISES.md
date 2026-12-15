@@ -9,7 +9,7 @@
 - [x] **Track B – advanced (programming needed):** cross-domain digital twin and sensor data integration
 - [x] **Bonus:** I completed both tracks
 
-> **How I worked (honest note).** I chose a scripted workflow for most steps instead of clicking, with help from an AI assistant (Claude), and checked the results in the software myself (Blender, QGIS 3.44, the browser). Track A does not forbid code, and for a digital twin, reproducibility matters: every step can be re-run and checked, which is how I could confirm that my Exercise 8 run matches the reference run exactly. Where a step was done differently from the tutorial, the reflection says so. Each exercise folder also has a README with the exact steps, logs and deviations.
+> **How I worked (honest note).** As a GeoAI (M-GEO) student who works in code, I chose a scripted workflow for most steps instead of clicking, with help from an AI assistant (Claude), and checked the results in the software myself (Blender, QGIS 3.44, the browser). Track A does not forbid code, and for a digital twin, reproducibility matters: every step can be re-run and checked, which is how I could confirm that my Exercise 8 run matches the reference run exactly. Where a step was done differently from the tutorial, the reflection says so. Each exercise folder also has a README with the exact steps, logs and deviations.
 
 ---
 
@@ -32,7 +32,7 @@ Output: two 3DBAG tiles (8-960-664, 8-968-664, LoD2.2, 3,058 buildings) combined
 - **What did you struggle with, and how did you solve it?**
   Three things went beyond clicking. (1) After "move to origin" the model was still about 246 m × 175 m off: at RD coordinates (~256,000 m) Blender's 32-bit floats are not precise enough. I re-centred with a double-precision mean and wrote the offset down (X 256084.278, Y 473560.191, Z 36.667) so the model can be georeferenced again. (2) "Separate by Loose Parts" threw away the BAG building IDs (3,058 named buildings became 3,381 unnamed pieces). Importing with *Split by Object* keeps one object per building with its ID, which matters for any twin that wants to attach data to buildings. (3) The AHN tile is a DSM, so it already contains the buildings; putting 3DBAG on top doubles them. A DTM is the right ground. The tutorial's "invert" step was really a NoData problem (4 % of pixels were 3.4×10³⁸).
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  Very useful: 3DBAG LoD2.2 and AHN are exactly the 3D context of my campus PM2.5 twin. In the final I will use them in a different form: 3DBAG as 3D Tiles in CesiumJS, and the AHN **DTM** (not the DSM) to turn NAP heights of the UAV profiles into heights above ground. The lesson about building IDs and georeferencing carries over directly.
+  Very useful: 3DBAG and AHN are exactly the 3D context of my campus PM2.5 twin. In the final I will use them in a different form: 3DBAG as 3D Tiles in CesiumJS, the AHN **DTM** (not the DSM) to turn NAP heights of the UAV profiles into heights above ground, and DSM − DTM as the tree layer for the clearance check of node and drone positions. The lesson about building IDs and georeferencing carries over directly.
 
 ### Exercise A2: Making a 2D building plot in QGIS and exporting it to Blender
 
@@ -70,7 +70,7 @@ Output: `New_building_Horst_3D.blend` and `New_building_Horst_3D.fbx` (Z up).
 - **What did you struggle with, and how did you solve it?**
   Extrusions left 41 loose interior edges that *Merge by Distance* does not remove; *Delete Loose* does. Some normals pointed inwards until *Recalculate Outside*. I avoided the tutorial's "Dissolve Orthogonal Edges" for the passage because it creates double vertices; leaving the passage face out of the extrusion gives the same shape cleanly. Final check: one closed manifold shell, all normals outward, and the FBX re-imports with the same vertices and materials.
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  Not much as modelling: my twin needs existing buildings, not new ones, so LoD2.2 from 3DBAG is enough. It did make the LoD trade-off concrete: this one building took hours at roughly LoD3, which is only worth it when the user's question needs facade detail. Mine does not, which is why my plan argues for LoD2.2.
+  Not much as modelling: my twin needs existing objects, not new ones. It did make the LoD trade-off concrete: this one building took hours at roughly LoD3, which is only worth it when the user's question needs facade detail. Mine does not; at my site the trees matter more than the buildings, which is why my plan uses 3DBAG LoD1.2 plus an AHN canopy model.
 
 ### Exercise A4: Creating a 3D road network from OSM data
 
