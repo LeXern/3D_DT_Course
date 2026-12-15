@@ -107,7 +107,7 @@ Decision → question → indicators → functionalities (Cárdenas-León et al.
 | Static nodes: 6 senseBox:home (SDS011, T/RH) | Ground observations, F2, I1, I8 | Partly (2 nodes in the test; 6 for the sessions) | Open | openSenseMap, via LoRaWAN → TTN | API / CSV export, 60 s during sessions | CSV, UTC | PDDL 1.0 | Yes |
 | senseBox:bike (SPS30) | Ground observations on the loop (S+B) | Partly (test campaign) | Open | senseBox:bike app → openSenseMap | CSV export per ride | CSV, UTC | PDDL 1.0 once published | Yes, after trimming start and end (my own route) |
 | UAV PM (Winsen ZEHS04) + drone positions (PX4 logs) | Observations at 10–45 m (S+U), I4–I5 | Partly (test campaign) | Restricted | ITC UAV centre | Logger CSV per flight; `.ulg` logs from the pilot | CSV (local time), ULG | To agree with the UAV centre and supervisors | **Not yet**: described in `final/data/README.md`; aggregates only |
-| Background unit Ohnics OHN-2 (tw-5005) | Background normalisation | Partly | Open hourly; minute data via login | Hourly: Samen Meten; minute: Twente Ohnics dashboard | API (hourly); CSV (minute) | JSON / CSV, UTC | Hourly: as Samen Meten; minute: not stated | Hourly yes; minute data aggregated only (credentials never in the repo) |
+| Background unit Ohnics OHN-2 (tw-5005) | Background normalisation | Partly | Registered on Samen Meten, but no public observations yet (checked 15 Dec); minute data via login | Twente Ohnics dashboard | CSV (minute) | CSV, UTC | Not stated | Aggregated only (credentials never in the repo) |
 | Campus Ohnics tw-4222, tw-5004 | Live comparison (I8) | Yes | Open | Samen Meten SensorThings API | API, hourly | JSON | To confirm on the portal | Yes, with attribution |
 | RIVM NL10821 (Palas Fidas 200), 4.6 km away | Co-location reference, I8 | Yes | Open | Luchtmeetnet API | API, hourly | JSON | RIVM LML hourly data: CC BY 4.0 | Yes, with attribution |
 | 3DBAG | Buildings (F1, F6) | Yes | Open | https://3dbag.nl | 3D Tiles / CityJSON | 3D Tiles | CC BY 4.0 | Yes |
@@ -115,7 +115,7 @@ Decision → question → indicators → functionalities (Cárdenas-León et al.
 | BRT Achtergrondkaart | Basemap | Yes | Open | PDOK WMTS | WMTS | tiles | CC BY 4.0 | Yes (as a service) |
 | OpenStreetMap paths | Bike-route segments (I1) | Yes | Open | Overpass API | osmnx | GeoJSON | ODbL 1.0 | Yes, attribution + share-alike |
 
-**IP and sharing.** The fork is public. Open sources are fetched by code, so the repository holds code and small derived files. Drone logs, the minute-level Ohnics data (the hourly series is public on Samen Meten) and anything under a thesis agreement stay out of GitHub; the repository describes them and how to request them, and publishes aggregated outputs only. Sensor keys and credentials are never committed. Only I ride the bike; the track is trimmed at start and end before publication.
+**IP and sharing.** The fork is public. Open sources are fetched by code, so the repository holds code and small derived files. Drone logs, the minute-level Ohnics data (hourly Ohnics series are public on Samen Meten) and anything under a thesis agreement stay out of GitHub; the repository describes them and how to request them, and publishes aggregated outputs only. Sensor keys and credentials are never committed. Only I ride the bike; the track is trimmed at start and end before publication.
 
 ## 3. Process and Analysis
 
