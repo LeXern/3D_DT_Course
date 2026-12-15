@@ -1,0 +1,94 @@
+run started 2026-12-15T21:45:41
+==== 00_setup_check.py
+Python 3.14.4 on Windows AMD64
+  OK   geopandas    1.2.1
+  OK   shapely      2.2.0
+  OK   pyproj       3.8.0
+  OK   rasterio     1.5.2
+  OK   osmnx        2.2.0
+  OK   requests     2.34.2
+  OK   pandas       3.1.2
+  OK   numpy        2.5.5
+  OK   matplotlib   3.11.2
+  OK   pyogrio      0.13.0
+  network: PDOK answered with HTTP 200
+
+Environment OK, continue with 01_area.py
+==== 01_area.py
+  probe cbs_buurten_2024   -> 200
+  probe bag_wfs            -> 200
+  probe bag3d_wfs          -> 200
+  probe ahn_wcs            -> 200
+  probe overpass_osm       -> 502
+  Twekkelerveld (BU01530301), Enschede, 4210 inhabitants, 2351 dwellings
+  wrote layer 'boundary' (1 rows) -> twin_twekkelerveld.gpkg
+  manifest written -> D:\3D Modelling for City Digital Twins\Exercises\8 - Neighbourhood DT\twin_twekkelerveld\area_manifest.json
+  boundary bounds (RD New): [254557, 471794, 256027, 473025]; download box with 100 m margin: [254457, 471694, 256127, 473125]
+==== 02_buildings.py
+Downloading BAG panden ...
+  bag:pand: page starting at 0 -> 1000 features
+  bag:pand: page starting at 1000 -> 1000 features
+  bag:pand: page starting at 2000 -> 1000 features
+  bag:pand: page starting at 3000 -> 1000 features
+  bag:pand: page starting at 4000 -> 837 features
+  2571 buildings in use inside Twekkelerveld
+Downloading BAG verblijfsobjecten ...
+  bag:verblijfsobject: page starting at 0 -> 1000 features
+  bag:verblijfsobject: page starting at 1000 -> 1000 features
+  bag:verblijfsobject: page starting at 2000 -> 1000 features
+  bag:verblijfsobject: page starting at 3000 -> 1000 features
+  bag:verblijfsobject: page starting at 4000 -> 507 features
+  2626 units in use, of which 2385 dwellings
+Downloading 3D BAG lod22 ...
+  BAG3D:lod22: page starting at 0 -> 9344 features
+  3D BAG: 9344 roof parts for 3804 buildings (2.5 parts per building)
+  3D BAG match: 87.5% of buildings have a height
+  wrote layer 'buildings' (2571 rows) -> twin_twekkelerveld.gpkg
+  wrote layer 'vbo_points' (2626 rows) -> twin_twekkelerveld.gpkg
+==== 03_energy.py
+  PV yield used: 1007 kWh/kWp/year  [modelled (PVGIS 5.3)]
+  total roof area 17.5 ha on 84.6 ha of neighbourhood
+  residential buildings: 1303, dwellings counted: 2385 (CBS woningvoorraad: 2351)
+  modelled gas demand: 1.84 million m3/yr; electricity: 4.91 GWh/yr
+  rooftop PV potential: all buildings 12.72 GWh/yr, residential 9.42 GWh/yr
+  wrote layer 'buildings' (2571 rows) -> twin_twekkelerveld.gpkg
+==== 04_ecology.py
+  dsm_05m: 20 tiles of 500 m
+  dtm_05m: 20 tiles of 500 m
+  DSM valid in 94% of cells (median 32.2 m NAP); DTM valid in 70% (holes under buildings and dense crowns)
+  tree canopy cover of the neighbourhood: 8.5% (7.2 ha of 84.6 ha)
+  canopy within 25 m of a building: median 4%, lowest quarter below 1%
+  wrote layer 'buildings' (2571 rows) -> twin_twekkelerveld.gpkg
+==== 05_mobility.py + 06_integrate.py (re-run with Overpass mirror)
+  bus stops: 34 features from OSM
+  EV charging points: 7 features from OSM
+  buildings within 400 m of a bus stop: 100%
+  median distance to a public charger: 302 m
+  wrote layer 'buildings' (2571 rows) -> twin_twekkelerveld.gpkg
+  wrote layer 'bus_stops' (34 rows) -> twin_twekkelerveld.gpkg
+  wrote layer 'charge_points' (7 rows) -> twin_twekkelerveld.gpkg
+  top 10 'opportunity' buildings:
+         pand_id  year_built  gas_m3_yr  pv_kwh_yr  canopy_pct_25m  dist_bus_stop_m
+0153100000234881        2008    18480.0    88303.0             0.0             67.0
+0153100000246605        2008    12320.0   143984.0             1.0             30.0
+0153100000265853        1957    10780.0   285853.0             2.0             21.0
+0153100000206898        1966     5390.0    13694.0             2.0             28.0
+0153100000215581        1966     5390.0    13694.0             2.0             33.0
+0153100000231271        2008    17710.0   220104.0             3.0             59.0
+0153100000202634        1956    13860.0    59909.0             2.0             94.0
+0153100000268543        1968     1540.0    79946.0             1.0             45.0
+0153100000288091        1966     5390.0    13895.0             0.0            139.0
+0153100000229117        1966     5390.0    13492.0             2.0             80.0
+  figures of record:
+    buildings_in_use                 2571 count  [registered]
+    residential_buildings            1303 count  [derived]
+    dwellings_counted                2385 count  [derived]
+    bag3d_match                      87.5 %  [derived]
+    gas_demand_residential           1.836 million m3/yr  [modelled]
+    electricity_demand_residential   4.913 GWh/yr  [modelled]
+    pv_potential_residential         9.415 GWh/yr  [modelled]
+    pv_potential_all_roofs           12.722 GWh/yr  [modelled]
+    canopy_cover                     8.5 %  [modelled]
+    share_within_400m_bus_stop       100.0 %  [derived]
+  wrote layer 'buildings' (2571 rows) -> twin_twekkelerveld.gpkg
+  exports written to D:\3D Modelling for City Digital Twins\Exercises\8 - Neighbourhood DT\twin_twekkelerveld\outputs

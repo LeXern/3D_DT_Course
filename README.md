@@ -1,8 +1,10 @@
 # 3D Modelling for City Digital Twins – Student Submission
 
-**Student name:** _your name_
-**Student number:** _your number_
-**Area of interest / case study:** _short title_
+**Student name:** Sachin _(add surname)_
+**Student number:** _(add)_
+**Area of interest / case study:** 3D PM2.5 digital twin of a University of Twente campus test site (static, bicycle and UAV low-cost sensors) – based on my MSc thesis
+
+**Midterm:** [plan](midterm/ANSWERS.md) · [exercises, Track A + Track B](midterm/EXERCISES.md)
 
 ## How to use this repository
 

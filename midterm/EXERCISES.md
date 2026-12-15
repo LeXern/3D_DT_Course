@@ -1,115 +1,99 @@
 # Exercises – Answer Sheet
 
-### LIST OF EXERCISES
-
-**Student name:** _your name_
-**Date:** _submission date_
-
-The exercises count for 5% of the final grade (results 2% + reflection 3%). Completing the other track as well gives a bonus of +2%.
-
-## How to fill in this sheet
-
-1. Choose **one** track and tick it below.
-2. For each exercise in your track, give:
-   - **Result:** one or two screenshots, an output file or a link that shows the exercise works.
-   - **Reflection:** about half a page that answers the three questions.
-3. Put your screenshots and output files in [`figures/track-a/`](figures/track-a/) or [`figures/track-b/`](figures/track-b/) and link or embed them with relative paths, e.g. `![Exercise 1](figures/track-a/ex1_result.png)`.
-4. For the bonus, also fill in the section of the other track. Delete the section of a track you did not do.
+**Student name:** Sachin _(full name and student number: see README)_
+**Date:** 16 December 2026
 
 ## Chosen track
 
-- [ ] **Track A – no programming:** the 5 initial exercises
-- [ ] **Track B – advanced (programming needed):** cross-domain digital twin and sensor data integration
-- [ ] **Bonus:** I completed both tracks
+- [x] **Track A – no programming:** the 5 initial exercises
+- [x] **Track B – advanced (programming needed):** cross-domain digital twin and sensor data integration
+- [x] **Bonus:** I completed both tracks
+
+> **How I worked (honest note).** I did most steps with scripts instead of clicking, with help from an AI assistant (Claude), and checked the results in the software myself. Track A does not forbid code, and scripting made each step repeatable and checkable. Where a step was done differently from the tutorial, the reflection says so. Each exercise folder also has a README with the exact steps, logs and deviations.
 
 ---
 
 ## Track A – no programming
 
-### Exercise A1: _name of the exercise_
+### Exercise A1: Visualising existing data from AHN and 3DBAG
 
 **Result**
 
-![Exercise A1 result](figures/track-a/a1_result.png)
+![3DBAG LoD2.2 buildings of the UT campus, combined in Blender](figures/track-a/a1_3dbag_campus_lod22.jpg)
 
-_Optional: link to an output file or online result._
+![AHN3 DSM heightmap of the campus crop](figures/track-a/a1_ahn_heightmap.jpg)
+
+Output: two 3DBAG tiles (8-960-664, 8-968-664, LoD2.2, 3,058 buildings) combined into one `UT_campus_3DBAG_LoD22.blend` / OBJ; AHN3 DSM tile R_34FN2 cropped to the campus and saved as a 16-bit heightmap.
 
 **Reflection**
 
 - **What did you do?**
-  _Your answer here._
+  I downloaded the AHN3 DSM tile for the campus and two 3DBAG OBJ tiles, cropped the DSM to the campus and exported it as a heightmap, then imported, joined and re-centred the 3DBAG buildings in Blender 5.3 and exported them as one OBJ. TerreSculptor was not installed, so I did its crop-and-export step with a short Python script.
 - **What did you struggle with, and how did you solve it?**
-  _Your answer here._
+  Three things went beyond clicking. (1) After "move to origin" the model was still about 246 m × 175 m off: at RD coordinates (~256,000 m) Blender's 32-bit floats are not precise enough. I re-centred with a double-precision mean and wrote the offset down (X 256084.278, Y 473560.191, Z 36.667) so the model can be georeferenced again. (2) "Separate by Loose Parts" threw away the BAG building IDs (3,058 named buildings became 3,381 unnamed pieces). Importing with *Split by Object* keeps one object per building with its ID, which matters for any twin that wants to attach data to buildings. (3) The AHN tile is a DSM, so it already contains the buildings; putting 3DBAG on top doubles them. A DTM is the right ground. The tutorial's "invert" step was really a NoData problem (4 % of pixels were 3.4×10³⁸).
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+  Very useful: 3DBAG LoD2.2 and AHN are exactly the 3D context of my campus PM2.5 twin. In the final I will use them in a different form: 3DBAG as 3D Tiles in CesiumJS, and the AHN **DTM** (not the DSM) to turn NAP heights of the UAV profiles into heights above ground. The lesson about building IDs and georeferencing carries over directly.
 
-### Exercise A2: _name of the exercise_
+### Exercise A2: Making a 2D building plot in QGIS and exporting it to Blender
 
 **Result**
 
-![Exercise A2 result](figures/track-a/a2_result.png)
+![Steps 4–7 in QGIS: outline, buffer, difference, water connector](figures/track-a/a2_qgis_plot_steps.jpg)
 
-_Optional: link to an output file or online result._
+![The plot imported in Blender (top view)](figures/track-a/a2_blender_top_view.jpg)
+
+Output: `New_building_plot_Horst.qgs` (RD New), shapefiles `New_building_outline`, `Building`, `Water`, and the Blender file with both meshes.
 
 **Reflection**
 
 - **What did you do?**
-  _Your answer here._
+  I designed a plot on the open field north of parking P3 and the Horst pond: an elongated hexagon of 136 × 60 m, a −14 m buffer for a courtyard, the difference as a building ring, and an 8 m water connector to the pond. I exported the shapefiles and brought them into Blender (Knife Project, Merge by Distance).
 - **What did you struggle with, and how did you solve it?**
-  _Your answer here._
+  The tutorial's −20 m buffer would leave a 20 m courtyard in a 60 m plot, so I used −14 m to keep a realistic building depth. My first DSM crop was of the wrong area (east of campus); I checked the location against OSM and 3DBAG footprints and redid it. Knife Project needs an open 3D viewport, which a script does not have, so I reproduced it with a 2D line intersection. Because the `.qgs` was written by a script, I opened it with QGIS 3.44.7 afterwards to check it: it loads with all six layers valid.
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+  Moderately. I am not designing buildings, but the same QGIS operations (buffers, differences, RD New, shapefile/GeoPackage export) are what I need to build the campaign-site outline, the bike-loop buffer and the road-segment validation blocks.
 
-### Exercise A3: _name of the exercise_
+### Exercise A3: Creating a 3D building in Blender
 
 **Result**
 
-![Exercise A3 result](figures/track-a/a3_result.png)
+![The building, aerial view from the south-east](figures/track-a/a3_building_aerial.jpg)
 
-_Optional: link to an output file or online result._
+![North entrance and higher block](figures/track-a/a3_building_entrance.jpg)
+
+Output: `New_building_Horst_3D.blend` and `New_building_Horst_3D.fbx` (Z up).
 
 **Reflection**
 
 - **What did you do?**
-  _Your answer here._
+  On the A2 plot I extruded a ground floor plus three floors (16 m), raised one wing two more floors (24 m), left an open 8 × 4 m passage where the water leaves the courtyard, added 830 inset windows, a glass entrance and eight materials, then checked and exported to FBX.
 - **What did you struggle with, and how did you solve it?**
-  _Your answer here._
+  Extrusions left 41 loose interior edges that *Merge by Distance* does not remove; *Delete Loose* does. Some normals pointed inwards until *Recalculate Outside*. I avoided the tutorial's "Dissolve Orthogonal Edges" for the passage because it creates double vertices; leaving the passage face out of the extrusion gives the same shape cleanly. Final check: one closed manifold shell, all normals outward, and the FBX re-imports with the same vertices and materials.
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+  Not much as modelling: my twin needs existing buildings, not new ones, so LoD2.2 from 3DBAG is enough. It did make the LoD trade-off concrete: this one building took hours at roughly LoD3, which is only worth it when the user's question needs facade detail. Mine does not, which is why my plan argues for LoD2.2.
 
-### Exercise A4: _name of the exercise_
+### Exercise A4: Creating a 3D road network from OSM data
 
 **Result**
 
-![Exercise A4 result](figures/track-a/a4_result.png)
+![QGIS layout: OSM roads buffered by type](figures/track-a/a4_qgis_layout_roads.jpg)
 
-_Optional: link to an output file or online result._
+![The 0.3 m road slabs in Blender, aligned with the 3DBAG campus from A1](figures/track-a/a4_roads_3d_with_3dbag.jpg)
+
+Code: [`figures/track-a/code/ex4/`](figures/track-a/code/ex4/). Output: `project_boundary.shp`, `parking.shp`, `roads_main/local/service/cycle/foot.shp` (RD New), `UT_campus_road_network.blend` and `.fbx` (X forward, Z up).
 
 **Reflection**
 
 - **What did you do?**
-  _Your answer here._
+  I drew a boundary slightly larger than the campus (4.1 km²), downloaded the OSM data inside it (1,191 highway lines with 117 fields, 159 parking features), kept 146 parking polygons, clipped the lines, reprojected them to RD New **before** buffering, and buffered each road type with half its width (flat caps): primary 9 m, tertiary 6.5 m, residential/unclassified 5.5 m, service 4 m, cycleway and track 3 m, footway and path 2 m. In Blender every layer became a 0.3 m slab with Smart UV and outward normals, and I exported FBX.
 - **What did you struggle with, and how did you solve it?**
-  _Your answer here._
+  The main Overpass server (behind QuickOSM) answered "502, at capacity" all evening, so I switched to a public Overpass mirror; the result is the same OSM data. Instead of selecting each road by hand with expressions, I used one width table per `highway` type, which is faster and documents my assumptions; two types (construction, platform) got no width on purpose. Overlapping buffers at junctions gave internal faces, so I dissolved each road group before exporting. I also placed the slabs with the A1 origin (X 256084.278, Y 473560.191) and the ground at ≈31 m NAP, so roads and 3DBAG buildings line up for Twinmotion. The widths are my estimates, not measured values; BGT road polygons would be more accurate.
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+  Partly. As 3D geometry, roads are only context in my twin. But the OSM cycle paths and the buffer logic are exactly what I need to cut the bike loop into **road-segment blocks** for validation (indicator I1), and the OSM licence (ODbL, attribution and share-alike) is now in my data inventory.
 
-### Exercise A5: _name of the exercise_
+### Exercise A5: Using Twinmotion to visualise data
 
-**Result**
-
-![Exercise A5 result](figures/track-a/a5_result.png)
-
-_Optional: link to an output file or online result._
-
-**Reflection**
-
-- **What did you do?**
-  _Your answer here._
-- **What did you struggle with, and how did you solve it?**
-  _Your answer here._
-- **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+_Result and reflection: to be added on 16 Dec._
 
 ---
 
@@ -119,32 +103,42 @@ _Optional: link to an output file or online result._
 
 **Result**
 
-![Exercise B1 result](figures/track-b/b1_result.png)
+![QGIS print layout: rooftop PV potential per building in Twekkelerveld](figures/track-b/b1_qgis_layout_pv.jpg)
 
-_Optional: link to your code, an output file or an online result._
+Code: [`figures/track-b/code/ex8_twin_twekkelerveld/`](figures/track-b/code/ex8_twin_twekkelerveld/). Outputs: `twin_twekkelerveld.gpkg` (layers boundary, buildings, vbo_points, bus_stops, charge_points), [`area_manifest.json`](figures/track-b/b1_area_manifest.json), [`columns_provenance.csv`](figures/track-b/b1_columns_provenance.csv), [`figures_of_record.json`](figures/track-b/b1_figures_of_record.json), [run log](figures/track-b/b1_run_log.txt).
+
+| Figure of record | My run | Reference run |
+| --- | --- | --- |
+| Buildings in use | 2,571 | 2,571 |
+| Dwellings counted (CBS stock 2,351) | 2,385 | 2,385 |
+| 3D BAG match | 87.5 % | 87.5 % |
+| PV yield (PVGIS 5.3) | 1,007 kWh/kWp | 1,007 kWh/kWp |
+| PV potential, all roofs | 12.722 GWh/yr | 12.722 GWh/yr |
+| Tree canopy cover | 8.5 % | 8.5 % |
+| Bus stops / chargers (OSM) | 34 / 7 | 34 / 7 |
 
 **Reflection**
 
 - **What did you do?**
-  _Your answer here._
+  I built the small neighbourhood twin of Twekkelerveld from open data only: the boundary and statistics from CBS (OGC API Features), buildings and units from the BAG WFS, heights and roofs from the 3D BAG WFS, a canopy height model from AHN DSM − DTM (WCS), PV yield from PVGIS and bus stops and chargers from OSM. All domains hang on one spine, the BAG `pand_id`, in RD New. I completed the TODOs (representative-point filter, stripping the `NL.IMBAG.Pand.` prefix, aggregating roof parts, the canopy condition, OSM tags, the two missing provenance rows), filled in the licences in the manifest, and ran parts 0–6 in a virtual environment on my laptop.
 - **What did you struggle with, and how did you solve it?**
-  _Your answer here._
+  (1) The scripts only exist as listings in the PDFs, so I rebuilt them carefully and checked them by comparing my numbers with the reference run; they match exactly. (2) Overpass was at capacity, so part 5 hung until I pointed OSMnx at a mirror. (3) The key conceptual point: the 3D BAG layer has **one row per roof part** (9,344 parts for 3,804 buildings). Summing per-building values such as roof area would double count, so they are taken once ("first") and only the highest part uses "max"; the plausibility check (17.5 ha of roof on 84.6 ha of land) catches the mistake. (4) Of the 33 columns, 15 are modelled, 11 derived, 6 registered, 1 assumed and **0 measured**. That is the honest summary of an open-data twin: a planner gets estimates, not observations.
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+  Very. I will reuse the architecture pattern directly: a manifest that holds all area knowledge, cached raw downloads, provenance per column, and "figures of record" as the only source for numbers in my report and presentation. My PM2.5 twin is the opposite case to Twekkelerveld: it is built around **measured** values (static, bike and UAV sensors), with kriging-modelled values and their uncertainty kept clearly apart, which this exercise showed is what makes a twin trustworthy.
 
 ### Exercise B2: Sensor data integration
 
 **Result**
 
-![Exercise B2 result](figures/track-b/b2_result.png)
+![The Enschede temperature twin served by FastAPI: sensor panel and map](figures/track-b/b2_sensor_twin_page.jpg)
 
-_Optional: link to your code, an output file or an online result._
+Output: [response of my own `/api/twin` endpoint](figures/track-b/b2_api_twin_response.json). Code: [`figures/track-b/code/ex9_enschede_sensor_twin/`](figures/track-b/code/ex9_enschede_sensor_twin/) (`main.py`, `config.json`, `static/`) (RIVM Samen Meten box SMC_19460, temperature datastream 55965).
 
 **Reflection**
 
 - **What did you do?**
-  _Your answer here._
+  I built the whole chain from the workbook: a Python FastAPI backend that reads the Thing, Datastream and last 24 Observations from the RIVM Samen Meten SensorThings API, checks them (right Thing, temperature, °C, point location, numeric values, time zone), caches the upstream request for 5 minutes, and serves one simplified JSON at `/api/twin`; and a web page (HTML, CSS, JavaScript, Leaflet) that asks my API every minute and shows the latest value, the observation time, a map and the history table.
 - **What did you struggle with, and how did you solve it?**
-  _Your answer here._
+  The pinned package versions installed cleanly in a fresh environment. The interesting part was the data itself: when I ran it on 15 Dec, the sensor's newest observation was from **10 Dec 03:00 UTC (138 hours old)**, and the history had gaps (e.g. no values between 9 Dec 04:00 and 15:00). The twin did what it was designed to do: it said "Last source request succeeded · Old observation" and turned the panel border brown, instead of presenting a 5-day-old 7.3 °C as current. A successful API call does not mean fresh data; the twin must track both. Reading the PDF code listings also taught me to check indentation and line breaks carefully.
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+  Directly. My thesis reference station (NL10821) and the Ohnics OHN-2 boxes are on the same Samen Meten SensorThings API, so this backend is the template for my live layer (F2) and indicator I8. I will change the observed property from `temp` to PM2.5, add the openSenseMap nodes, and expose the result through OGC API – Features instead of a custom endpoint. The staleness logic (observation age, source status, threshold) goes straight into my design, because low-cost nodes on LoRa drop out too.

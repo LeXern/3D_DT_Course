@@ -1,0 +1,91 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box} body{margin:0;font:13px/1.35 Arial,sans-serif;color:#1d2b36;background:#fff;width:1400px;height:860px}
+.top{height:52px;background:#1f3a4d;color:#fff;display:flex;align-items:center;padding:0 16px;gap:18px}
+.top b{font-size:16px} .pill{border:1px solid #8fb0c4;border-radius:14px;padding:4px 10px;font-size:12px;color:#dfeaf1}
+.pill.on{background:#e8f1f6;color:#1f3a4d;font-weight:bold}
+.wrap{display:flex;height:808px}
+.left{width:270px;border-right:2px dashed #9aa9b4;padding:12px;background:#f7f9fb}
+.left h4,.right h4{margin:12px 0 6px;font-size:12px;text-transform:uppercase;color:#56707f;letter-spacing:.5px}
+.chk{margin:4px 0} .box{display:inline-block;width:12px;height:12px;border:1.5px solid #555;margin-right:6px;vertical-align:-2px}
+.box.x{background:#1f3a4d}
+.radio{display:block;margin:4px 0}
+.radio i{display:inline-block;width:12px;height:12px;border:1.5px solid #555;border-radius:50%;margin-right:6px;vertical-align:-2px}
+.radio i.x{background:radial-gradient(#1f3a4d 45%,#fff 50%)}
+.scene{flex:1;position:relative;background:linear-gradient(#dfe9ef,#eef2f4 60%,#d6dfd2 60%);overflow:hidden}
+.right{width:330px;border-left:2px dashed #9aa9b4;padding:12px;background:#f7f9fb}
+.bld{position:absolute;background:#c9ced3;border:1.5px solid #7b858d}
+.note{position:absolute;font-size:11px;background:#fffbe6;border:1px solid #e0c96a;padding:4px 6px;border-radius:4px;max-width:210px}
+.vox{position:absolute;width:26px;height:22px;opacity:.85;border:1px solid rgba(0,0,0,.08)}
+.legend{height:12px;background:linear-gradient(90deg,#2c7bb6,#abd9e9,#ffffbf,#fdae61,#d7191c);border:1px solid #888}
+.slider{position:absolute;right:18px;top:60px;bottom:120px;width:46px;background:#fff;border:1.5px solid #888;border-radius:8px;text-align:center;font-size:11px;padding-top:6px}
+.slider .track{position:absolute;left:21px;top:28px;bottom:26px;width:4px;background:#bbb}
+.slider .knob{position:absolute;left:12px;width:22px;height:14px;background:#1f3a4d;border-radius:3px;top:150px}
+.bar{display:flex;align-items:flex-end;gap:10px;height:110px;border-left:1px solid #888;border-bottom:1px solid #888;padding:0 8px;margin-top:6px}
+.bar div{width:46px;background:#7ea6c0;text-align:center;font-size:10px;color:#fff;padding-top:2px}
+.lbls{display:flex;gap:10px;padding:2px 8px;font-size:10px}.lbls span{width:46px;text-align:center}
+.card{background:#fff;border:1px solid #c8d3da;border-radius:6px;padding:8px;margin:6px 0}
+.sensor{position:absolute;width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px #333}
+.path{position:absolute;border:3px dashed #6a3d9a;border-radius:40%}
+.anno{color:#b04a4a;font-weight:bold}
+</style></head><body>
+<div class="top"><b>Campus PM2.5 twin</b><span style="opacity:.8">University of Twente campaign site</span>
+<span class="pill">Live</span><span class="pill on">Campaign session: S1 (date from campaign log)</span><span class="pill">Compare</span>
+<span style="margin-left:auto" class="pill">API: /collections ↗</span></div>
+<div class="wrap">
+<div class="left">
+<h4>Layers</h4>
+<div class="chk"><span class="box x"></span>3DBAG buildings (LoD2.2)</div>
+<div class="chk"><span class="box x"></span>Static nodes (live, hourly)</div>
+<div class="chk"><span class="box x"></span>RIVM reference NL10821</div>
+<div class="chk"><span class="box x"></span>Bike track (session)</div>
+<div class="chk"><span class="box x"></span>UAV profiles (session)</div>
+<div class="chk"><span class="box"></span>Road-segment blocks</div>
+<h4>Platform combination</h4>
+<label class="radio"><i></i>Static only (S)</label>
+<label class="radio"><i></i>Static + bike (S+B)</label>
+<label class="radio"><i></i>Static + UAV (S+U)</label>
+<label class="radio"><i class="x"></i>All three (S+B+U)</label>
+<h4>Show</h4>
+<label class="radio"><i></i>Predicted PM2.5 (µg/m³)</label>
+<label class="radio"><i class="x"></i>Uncertainty (kriging SD)</label>
+<label class="radio"><i></i>Difference vs static-only</label>
+<h4>Colour scale (SD, <span style="text-transform:none">µg/m³</span>)</h4>
+<div class="legend"></div><div style="display:flex;justify-content:space-between;font-size:10px"><span>0</span><span>2</span><span>4</span><span>6</span><span>≥8</span></div>
+<div class="note" style="position:static;margin-top:14px;max-width:none">Combination switch → F4. Session selector reloads campaign layers (F3).</div>
+</div>
+<div class="scene">
+ <div class="bld" style="left:120px;top:290px;width:150px;height:170px"></div>
+ <div class="bld" style="left:300px;top:250px;width:110px;height:210px;background:#bfc6cc"></div>
+ <div class="bld" style="left:560px;top:320px;width:180px;height:140px"></div>
+ <div style="position:absolute;left:770px;top:0;bottom:0;width:60px;background:#a9cbe0;opacity:.8"></div>
+ <div style="position:absolute;left:0;right:0;top:600px;height:22px;background:#c48a6d;opacity:.7"></div>
+ <div class="path" style="left:130px;top:500px;width:600px;height:150px"></div>
+ <!-- voxel column -->
+ <div class="vox" style="left:470px;top:180px;background:#d7191c"></div><div class="vox" style="left:470px;top:204px;background:#fdae61"></div>
+ <div class="vox" style="left:470px;top:228px;background:#fdae61"></div><div class="vox" style="left:470px;top:252px;background:#ffffbf"></div>
+ <div class="vox" style="left:470px;top:276px;background:#abd9e9"></div><div class="vox" style="left:470px;top:300px;background:#abd9e9"></div>
+ <div class="vox" style="left:470px;top:324px;background:#2c7bb6"></div><div class="vox" style="left:470px;top:348px;background:#2c7bb6"></div>
+ <div style="position:absolute;left:150px;top:380px;width:560px;height:26px;background:linear-gradient(90deg,#abd9e9,#2c7bb6 30%,#ffffbf 60%,#fdae61);opacity:.75;border:1px solid #777"></div>
+ <div class="sensor" style="left:440px;top:520px;background:#fdae61"></div>
+ <div class="sensor" style="left:250px;top:540px;background:#ffffbf"></div>
+ <div class="sensor" style="left:660px;top:560px;background:#d7191c"></div>
+ <div class="sensor" style="left:90px;top:640px;background:#abd9e9;border-radius:3px"></div>
+ <div class="note" style="left:510px;top:170px"><span class="anno">UAV profile P2</span>: voxels 10–45 m (5 m steps), colour = SD. Click a voxel → value ± SD, n obs.</div>
+ <div class="note" style="left:150px;top:330px">Horizontal slice at selected height (25 m)</div>
+ <div class="note" style="left:470px;top:665px">Click node → live PM2.5, last hour, offset vs RIVM (I8)</div>
+ <div class="note" style="left:60px;top:90px">Click building → roof height (3DBAG) and PM2.5 ± SD at roof level (F6, I6)</div>
+ <div style="position:absolute;left:12px;bottom:10px;font-size:10px;color:#555">© 3DBAG (CC BY 4.0) · © OSM contributors · BRT (Kadaster) · RIVM · openSenseMap</div>
+ <div class="slider">Height<div class="track"></div><div class="knob"></div><div style="position:absolute;top:24px;width:100%;font-size:10px">45 m</div><div style="position:absolute;bottom:6px;width:100%;font-size:10px">0 m</div></div>
+</div>
+<div class="right">
+<h4>Indicators · session S1</h4>
+<div class="card"><b>Ground RMSE at held-out nodes</b> (I1, µg/m³)
+<div class="bar"><div style="height:90px">3.9</div><div style="height:70px">3.1</div><div style="height:80px">3.5</div><div style="height:58px;background:#1f3a4d">2.6</div></div>
+<div class="lbls"><span>S</span><span>S+B</span><span>S+U</span><span>S+B+U</span></div>
+<div style="font-size:10px;color:#777">placeholder values</div></div>
+<div class="card"><b>Mean kriging SD, ground</b> (I2): 2.8 µg/m³ <span style="color:#2a7a2a">(−31 % vs S, I3)</span></div>
+<div class="card"><b>Height: RMSE UAV vs ground-extension baseline</b> (I4)<br/>
+<svg width="290" height="110"><polyline fill="none" stroke="#999" stroke-width="2" stroke-dasharray="4 3" points="20,100 70,82 120,66 170,50 220,34 270,18"/><polyline fill="none" stroke="#1f3a4d" stroke-width="2.5" points="20,100 70,95 120,88 170,84 220,80 270,76"/><text x="200" y="12" font-size="10" fill="#777">baseline</text><text x="200" y="74" font-size="10" fill="#1f3a4d">with UAV</text><text x="2" y="108" font-size="9">10 m</text><text x="250" y="108" font-size="9">45 m</text></svg></div>
+<div class="card"><b>Air volume with SD &gt; 5 µg/m³</b> (I5): 18 %<br/><b>QC records kept</b> (I7): static 97 % · bike 91 % · UAV 88 %</div>
+<div class="card" style="font-size:11px">Export: GeoJSON / CSV via OGC API – Features · uncertainty always shown next to the value</div>
+</div></div></body></html>

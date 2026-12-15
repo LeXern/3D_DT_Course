@@ -1,0 +1,39 @@
+flowchart LR
+  subgraph SRC["Data sources (consumed)"]
+    direction TB
+    OSM_API["openSenseMap REST API<br/>static senseBox:home + senseBox:bike<br/>(via LoRa / TTN)"]
+    RIVM["RIVM Samen Meten<br/>OGC SensorThings API<br/>NL10821 reference, OHN-2 boxes"]
+    UAV["UAV logs ZEHS04<br/>(ITC UAV centre, CSV files)"]
+    BAG3D["3DBAG LoD2.2<br/>3D Tiles / CityJSON"]
+    PDOK["PDOK: AHN DTM (WCS),<br/>BRT basemap (WMTS)"]
+    OSMD["OpenStreetMap<br/>cycle paths, roads (Overpass)"]
+  end
+  subgraph PROC["Processing (Python, scheduled)"]
+    direction TB
+    ING["Ingest + harmonise<br/>UTC, EPSG:28992 + NAP height,<br/>units µg/m³"]
+    QC["Quality control (RQ1)<br/>flags, RH filter, co-location offsets<br/>reported as uncertainty"]
+    KRG["Kriging per platform combination<br/>2D ground grid + 3D voxels 10–45 m<br/>background normalisation"]
+    IND["Indicators I1–I8<br/>RMSE, kriging SD, % high-SD volume"]
+  end
+  subgraph STORE["Storage"]
+    DB[("PostgreSQL/PostGIS<br/>(fallback: GeoPackage)<br/>nodes, observations, campaigns,<br/>prediction grids, indicators")]
+  end
+  subgraph SERV["Services (provided)"]
+    PYG["pygeoapi<br/>OGC API – Features (+ OpenAPI)<br/>/collections/nodes, observations,<br/>predictions, indicators"]
+  end
+  subgraph UI["User interface"]
+    CES["Web app: CesiumJS 3D scene<br/>3DBAG buildings, voxel slices,<br/>live sensors, charts"]
+  end
+  OSM_API --> ING
+  RIVM --> ING
+  UAV --> ING
+  ING --> QC --> DB
+  DB --> KRG --> DB
+  DB --> IND --> DB
+  DB --> PYG
+  PYG -->|GeoJSON / JSON| CES
+  BAG3D -->|3D Tiles| CES
+  PDOK --> CES
+  PDOK --> KRG
+  OSMD --> IND
+  PYG -.->|"other users: QGIS, dashboards,<br/>AD4GD tools, AI agents"| EXT["External clients"]
