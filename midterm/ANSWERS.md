@@ -38,7 +38,7 @@
 
 ### 1.1 Your study case
 
-**Study case:** an open block of about 80 × 200 m on the UT campus, enclosed by a 543 m bicycle loop: Drienerlolaan (traffic) on the west, a cycle path on the south, water on the east, tree belts around it. Inside: four UAV profile columns (U1–U4), six static nodes (S1–S4 next to the columns, S5–S6 held out for validation) and a background unit (N).
+**Study case:** an open block of about 120 × 210 m on the UT campus, enclosed by a 543 m bicycle loop: Drienerlolaan (traffic) on the west, a cycle path on the south, water on the east, tree belts around it. Inside: four UAV profile columns (U1–U4), six static nodes (S1–S4 next to the columns, S5–S6 held out for validation) and a background unit (N).
 
 ![Area of interest with the campaign layout](figures/aoi.png)
 
