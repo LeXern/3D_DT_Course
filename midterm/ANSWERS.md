@@ -1,10 +1,10 @@
 # Midterm Assignment – Answer Sheet
 
-**Student name:** Sachin _(full name and student number: see README)_
+**Student name:** Sachin Ravi (S-3563545)
 **Date:** 16 December 2026
 **Case study:** a 3D PM2.5 digital twin of a University of Twente campus test site, built on my MSc thesis *Fusing static, bicycle and UAV low-cost sensors: effects on PM2.5 prediction error and uncertainty*.
 
-> This is a plan, not results. The four thesis campaign sessions run from December to February. Using thesis data here needs the course coordinator's approval, which I have requested; the fallback is open data only (section 2.1).
+> This is a plan, not results. The thesis campaign sessions run from December to February, so the twin is designed to work with **as little as one session with one UAV flight** (section 5). Using thesis data here needs the course coordinator's approval, which I am requesting; the fallback is open data only (section 2.1).
 
 ## Preparation: existing Digital Twins
 
@@ -15,8 +15,8 @@
 | Question | Answer |
 | --- | --- |
 | What is the goal of the Digital Twin? | Test energy and ecology interventions for one Enschede neighbourhood before money is spent. |
-| What questions can it answer? | How trees, PV, insulation and green roofs change greenness, urban heat, energy demand, CO₂, cost and vulnerable households; trade-offs (tree shade vs PV); the best scenario within a budget. |
-| What is positive? | Clear scenario controls and role presets; restricted household data left out of the public version; cross-domain. |
+| What questions can it answer? | How trees, PV, insulation and green roofs change heat, energy, CO₂ and cost; trade-offs (shade vs PV); the best scenario within a budget. |
+| What is positive? | Clear scenario controls and role presets; restricted data kept out; cross-domain. |
 | What would you have done differently? | Mostly 2D, although roofs and shading drive the results; no uncertainty next to modelled values; no live data, so it is closer to a scenario model than a twin. |
 | Who are the target audience and stakeholders? | Municipal planners, housing corporations, community groups, researchers. |
 | How are outcomes measured? | UHI (°C), NDVI, demand and PV (MWh), CO₂ (kt/yr), % vulnerable households, cost (€), NPV, a weighted score. |
@@ -29,7 +29,7 @@
 | --- | --- |
 | What is the goal of the Digital Twin? | Collect, show and share air-quality and noise data from citizen and municipal low-cost sensors. |
 | What questions can it answer? | What a sensor measured and when; how it compares with reference stations; where sensors are. |
-| What is positive? | About 4,000 sensors, all public; an OGC SensorThings API that other systems (my thesis, Exercise 9) use directly; calibration against the national network. |
+| What is positive? | About 4,000 public sensors; an OGC SensorThings API that my thesis and Exercise 9 use directly; calibration against the national network. |
 | What would you have done differently? | Points on a 2D map only: no interpolated surface, no uncertainty *between* sensors, nothing above street level. That gap is what my twin addresses. |
 | Who are the target audience and stakeholders? | Citizen initiatives, municipalities, RIVM, researchers. |
 | How are outcomes measured? | Sensors and initiatives active, data availability, agreement with reference stations. |
@@ -40,7 +40,7 @@
 
 **Study case:** a campaign site of about 500 m on the University of Twente campus, Enschede, with a 543 m bicycle loop, water along its east side and a cycle path along its south side. The surrounding campus (about 1.5 × 2 km) is included for 3D context.
 
-*Why this area?* It is my thesis site, so the twin answers a real research question with data I collect myself. Fieldwork with a drone, bicycles and fixed nodes is feasible there. It contains what the method must be tested on: a source edge (cycle path), open space (water) and buildings of 10–30 m, inside the 10–45 m range of the UAV profiles. It is small enough for 9 weeks, and the method is not specific to Enschede.
+*Why this area?* It is my thesis site, so the twin answers a real research question with data I collect myself, and drone, bike and node fieldwork is feasible there. It has a source edge (cycle path), open space (water) and buildings of 10–30 m, inside the UAV's 10–45 m range. It is small enough for 9 weeks, and the method is not specific to Enschede.
 
 **What is your Digital Twin goal?**
 
@@ -72,10 +72,10 @@ The planner wants to see (1) for each combination – static only (S), S+bike, S
 
 | Indicator name | Description | Unit of measurement | Frequency |
 | --- | --- | --- | --- |
-| I1 Ground prediction error | RMSE at the 2 held-out static nodes and held-out road-segment blocks, per combination | µg/m³ | Per campaign session (4, Dec–Feb) |
+| I1 Ground prediction error | RMSE at the 2 held-out static nodes and held-out road-segment blocks, per combination | µg/m³ | Per campaign session flown (1–4, Dec–Feb) |
 | I2 Ground uncertainty | Mean and 90th percentile kriging SD over the 5 m ground grid, per combination | µg/m³ | Per session |
 | I3 Uncertainty reduction | Change of I2 against static-only | % | Per session |
-| I4 Vertical prediction error | RMSE at held-out UAV levels: 3D kriging vs extending ground values upwards | µg/m³ | Per session |
+| I4 Vertical prediction error | RMSE at held-out UAV levels (leave-one-profile-out): 3D kriging vs extending ground values upwards | µg/m³ | Per UAV flight |
 | I5 High-uncertainty air volume | Share of voxels (0–45 m) with SD above a threshold (initially 5 µg/m³, revised after session 1) | % of volume | Per session |
 | I6 Roof-level PM2.5 | Prediction ± SD at each building's 3DBAG roof height | µg/m³ | Per session |
 | I7 QC pass rate | Records kept after quality control, per platform | % | Per session |
@@ -169,7 +169,7 @@ Ingest (hourly APIs, per-session files) → harmonise time, units, CRS and heigh
 
 **How does the user interact with the Digital Twin?**
 
-The planner picks a session; the scene shows buildings, the bike loop, UAV profile columns and nodes. The left panel switches combination and between prediction, uncertainty and difference from static-only; a slider moves a horizontal slice from 0 to 45 m. Clicking a node gives its live value and offset from RIVM; a building, its roof height and PM2.5 ± SD there; a voxel, its value, SD and nearby observations. The right panel shows I1–I8. Other tools read the same numbers through the API.
+The planner picks a session and a platform combination, switches between prediction, uncertainty and difference from static-only, and moves a height slice from 0 to 45 m. Clicking a node, building or voxel shows its value ± SD (and, for nodes, the live offset from RIVM). The right panel shows I1–I8; other tools read the same numbers through the API.
 
 **What are the expected outcomes?**
 
@@ -177,7 +177,7 @@ Per session, an evidence-based answer to "is bike and/or UAV data worth adding, 
 
 ## 5. Work plan, risks and fallback
 
-Final: 29 Jan; presentation: 22 Jan. **I am abroad 29 Dec–21 Jan (landing the evening of 21 Jan)**, so no fieldwork then, data-independent work in that period, and a **pre-recorded video** for the presentation.
+Final: 29 Jan; presentation/video: 22 Jan 17:00. **I am abroad 29 Dec–21 Jan (landing the evening of 21 Jan)**, so no fieldwork then and data-independent work in that period. The assignment allows a recorded video instead of live slides; I will record the demo video before travelling back, so a late flight cannot affect the deadline, and attend the Q&A.
 
 | Week | Dates | Work | Deliverable |
 | --- | --- | --- | --- |
@@ -185,15 +185,16 @@ Final: 29 Jan; presentation: 22 Jan. **I am abroad 29 Dec–21 Jan (landing the 
 | 52 | 21–28 Dec | PostGIS schema; pygeoapi `nodes` + `observations`; Cesium + 3DBAG; QC on session 1 if flown | Service v0.1 (tag), 3D scene |
 | 1 | 29 Dec–4 Jan | (abroad) 2D kriging on available data, `predictions` | Grids for S and S+B |
 | 2 | 5–11 Jan | (abroad) 3D voxel kriging + baseline; F4, F5 | Interface v0.2 |
-| 3 | 12–18 Jan | (abroad) F6, indicator panel, HOW documentation; record video | Draft final, video |
-| 4 | 19–25 Jan | Submit video by 22 Jan 17:00; add newest session | Presentation |
+| 3 | 12–18 Jan | (abroad) F6, indicator panel, HOW documentation; record demo video | Draft final, video |
+| 4 | 19–25 Jan | Video in by 22 Jan 17:00, Q&A; add newest session | Presentation |
 | 5 | 26–29 Jan | Final runs, reflections, AI section, final tag | Final submission |
 
 | Risk | Likelihood | Fallback |
 | --- | --- | --- |
 | Sessions delayed (weather, flight permission) | High | Build on static nodes + RIVM (live) and a documented synthetic 3D test field; add real sessions as they come |
 | UAV data not shareable | Medium | Raw logs private; publish aggregated voxels and indicators |
-| Too few points for a 3D variogram | Medium | Fixed anisotropy, wider SD reported; profile-wise 1D fallback |
+| Only 1–2 UAV flights before the final | High | Indicators per flight, not per session; one flight still gives 4 profiles × 8 levels (32 points) + the bike-follow track, enough for leave-one-profile-out (4 folds) and for showing the method; results presented as a demonstration, not a statistical comparison |
+| Too few points for a variogram (5 static training nodes; few UAV points) | High | Fit the variogram on the dense bike data and reuse it for static-only; fixed or pooled vertical anisotropy; wider SD reported honestly; profile-wise 1D fallback |
 | Low-cost sensor bias, humidity | High | Offsets as uncertainty (thesis design); flag high-RH periods |
 | CesiumJS / 3D Tiles problems | Medium | deck.gl or QGIS 3D on the same API |
 | Hosting the service | Medium | Local run with documented commands (as in Exercise 9) |

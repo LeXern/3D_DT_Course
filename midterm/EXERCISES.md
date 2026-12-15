@@ -1,6 +1,6 @@
 # Exercises – Answer Sheet
 
-**Student name:** Sachin _(full name and student number: see README)_
+**Student name:** Sachin Ravi (S-3563545)
 **Date:** 16 December 2026
 
 ## Chosen track
@@ -9,7 +9,7 @@
 - [x] **Track B – advanced (programming needed):** cross-domain digital twin and sensor data integration
 - [x] **Bonus:** I completed both tracks
 
-> **How I worked (honest note).** I did most steps with scripts instead of clicking, with help from an AI assistant (Claude), and checked the results in the software myself. Track A does not forbid code, and scripting made each step repeatable and checkable. Where a step was done differently from the tutorial, the reflection says so. Each exercise folder also has a README with the exact steps, logs and deviations.
+> **How I worked (honest note).** I chose a scripted workflow for most steps instead of clicking, with help from an AI assistant (Claude), and checked the results in the software myself (Blender, QGIS 3.44, the browser). Track A does not forbid code, and for a digital twin, reproducibility matters: every step can be re-run and checked, which is how I could confirm that my Exercise 8 run matches the reference run exactly. Where a step was done differently from the tutorial, the reflection says so. Each exercise folder also has a README with the exact steps, logs and deviations.
 
 ---
 

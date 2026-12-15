@@ -1,7 +1,7 @@
 # 3D Modelling for City Digital Twins – Student Submission
 
-**Student name:** Sachin _(add surname)_
-**Student number:** _(add)_
+**Student name:** Sachin Ravi
+**Student number:** S-3563545
 **Area of interest / case study:** 3D PM2.5 digital twin of a University of Twente campus test site (static, bicycle and UAV low-cost sensors) – based on my MSc thesis
 
 **Midterm:** [plan](midterm/ANSWERS.md) · [exercises, Track A + Track B](midterm/EXERCISES.md)
