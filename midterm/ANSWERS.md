@@ -4,7 +4,7 @@
 **Date:** 16 December 2026
 **Case study:** a 3D PM2.5 digital twin of a University of Twente campus test site, built on my MSc thesis *Fusing static, bicycle and UAV low-cost sensors: effects on PM2.5 prediction error and uncertainty*.
 
-> A plan, not results. Existing data: a test campaign (13 Nov 2026: drone profiles, bike, two nodes, background unit) and an RIVM co-location (16 Nov). The four thesis sessions are not yet flown, so the twin is built on the test campaign first and must work with **one session and one flight**. Thesis-data use needs the coordinator's approval (requested); the fallback is open data only.
+> A plan, not results. Existing data: a test campaign (13 Nov 2026: drone profiles, bike, two nodes, background unit) and an RIVM co-location (16 Nov). The four thesis sessions are not yet flown, so the twin is built on the test campaign first and must work with **one session and one flight**. Thesis-data use needs the coordinator's approval (requested on 16 Dec); the fallback is open data only.
 
 ## Preparation: existing Digital Twins
 

@@ -60,7 +60,7 @@
     "bag": {
       "url": "https://service.pdok.nl/lv/bag/wfs/v2_0",
       "provider": "Kadaster via PDOK",
-      "licence": "record from dataset page",
+      "licence": "Public domain (Kadaster BAG via PDOK)",
       "provenance": "registered",
       "retrieved": "2026-12-15"
     },
@@ -75,7 +75,7 @@
     "pvgis": {
       "url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc",
       "provider": "EU JRC",
-      "licence": "record from the PVGIS website",
+      "licence": "Free use, source to be acknowledged: PVGIS, European Commission JRC",
       "provenance": "modelled",
       "retrieved": "2026-12-15"
     },
