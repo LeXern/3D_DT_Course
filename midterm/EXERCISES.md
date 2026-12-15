@@ -23,6 +23,8 @@
 
 ![AHN3 DSM heightmap of the campus crop](figures/track-a/a1_ahn_heightmap.jpg)
 
+![Blender 5.3 window with UT_campus_3DBAG_LoD22.blend open (screenshot taken 16 Dec 2026)](figures/track-a/a1_blender_window.jpg)
+
 Output: two 3DBAG tiles (8-960-664, 8-968-664, LoD2.2, 3,058 buildings) combined into one `UT_campus_3DBAG_LoD22.blend` / OBJ; AHN3 DSM tile R_34FN2 cropped to the campus and saved as a 16-bit heightmap.
 
 **Reflection**
@@ -42,6 +44,10 @@ Output: two 3DBAG tiles (8-960-664, 8-968-664, LoD2.2, 3,058 buildings) combined
 
 ![The plot imported in Blender (top view)](figures/track-a/a2_blender_top_view.jpg)
 
+![QGIS 3.44.7 window with New_building_plot_Horst.qgs open (screenshot taken 16 Dec 2026)](figures/track-a/a2_qgis_window.jpg)
+
+![Blender 5.3 window with New_building_plot_Horst.blend open, top view (screenshot taken 16 Dec 2026)](figures/track-a/a2_blender_window.jpg)
+
 Output: `New_building_plot_Horst.qgs` (RD New), shapefiles `New_building_outline`, `Building`, `Water`, and the Blender file with both meshes.
 
 **Reflection**
@@ -49,7 +55,7 @@ Output: `New_building_plot_Horst.qgs` (RD New), shapefiles `New_building_outline
 - **What did you do?**
   I designed a plot on the open field north of parking P3 and the Horst pond: an elongated hexagon of 136 × 60 m, a −14 m buffer for a courtyard, the difference as a building ring, and an 8 m water connector to the pond. I exported the shapefiles and brought them into Blender (Knife Project, Merge by Distance).
 - **What did you struggle with, and how did you solve it?**
-  The tutorial's −20 m buffer would leave a 20 m courtyard in a 60 m plot, so I used −14 m to keep a realistic building depth. My first DSM crop was of the wrong area (east of campus); I checked the location against OSM and 3DBAG footprints and redid it. Knife Project needs an open 3D viewport, which a script does not have, so I reproduced it with a 2D line intersection. Because the `.qgs` was written by a script, I opened it with QGIS 3.44.7 afterwards to check it: it loads with all six layers valid.
+  The tutorial's −20 m buffer would leave a 20 m courtyard in a 60 m plot, so I used −14 m to keep a realistic building depth. My first DSM crop was of the wrong area (east of campus); I checked the location against OSM and 3DBAG footprints and redid it. Knife Project needs an open 3D viewport, which a script does not have, so I reproduced it with a 2D line intersection. Because the `.qgs` was written by a script, I opened it with QGIS 3.44.7 afterwards to check it: it loads with all six layers valid. On 16 Dec, opening it interactively showed that QGIS did not recognise the project CRS the script had written (the map ran with "No CRS"), so I set it to EPSG:28992 in Project Properties and saved the project.
 - **How useful is it for your own digital twin? Will you use it in your final?**
   Moderately. I am not designing buildings, but the same QGIS operations (buffers, differences, RD New, shapefile/GeoPackage export) are what I need to build the campaign-site outline, the bike-loop buffer and the road-segment validation blocks.
 
@@ -60,6 +66,8 @@ Output: `New_building_plot_Horst.qgs` (RD New), shapefiles `New_building_outline
 ![The building, aerial view from the south-east](figures/track-a/a3_building_aerial.jpg)
 
 ![North entrance and higher block](figures/track-a/a3_building_entrance.jpg)
+
+![Blender 5.3 window with New_building_Horst_3D.blend open (screenshot taken 16 Dec 2026)](figures/track-a/a3_blender_window.jpg)
 
 Output: `New_building_Horst_3D.blend` and `New_building_Horst_3D.fbx` (Z up).
 
