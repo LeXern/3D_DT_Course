@@ -7,7 +7,7 @@ digraph G {
   subgraph cluster_src { label="1  DATA SOURCES  (consumed)"; style="rounded,filled"; fillcolor="#eef3f7"; color="#9fb3c3";
     osm_api [label=<<b>openSenseMap REST API</b><br/>6 static senseBox:home (SDS011)<br/>senseBox:bike (SPS30)<br/><font point-size="9">LoRaWAN → TTN → openSenseMap · PDDL 1.0</font>>];
     rivm    [label=<<b>RIVM Samen Meten</b> (OGC SensorThings API)<br/>campus Ohnics tw-4222, tw-5004<br/><b>Luchtmeetnet API</b>: reference NL10821<br/><font point-size="9">JSON · hourly · CC BY 4.0</font>>];
-    uav     [label=<<b>Campaign files (restricted)</b><br/>ZEHS04 logger CSV + PX4 drone logs<br/>4 profiles 10–45 m + bike-follow<br/>Ohnics tw-5005 background (dashboard)>];
+    uav     [label=<<b>Campaign files (restricted)</b><br/>ZEHS04 logger CSV + PX4 drone logs<br/>4 profiles 10–45 m + bike-follow<br/>Ohnics tw-5005 minute data (dashboard)>];
     bag3d   [label=<<b>3DBAG LoD1.2</b><br/>buildings around the site<br/><font point-size="9">3D Tiles · CC BY 4.0</font>>];
     pdok    [label=<<b>PDOK</b><br/>AHN DSM + DTM (WCS) → trees, ground<br/>BRT basemap (WMTS)<br/><font point-size="9">CC0 / CC BY 4.0</font>>];
     osmd    [label=<<b>OpenStreetMap</b><br/>cycle paths, road segments<br/><font point-size="9">Overpass · ODbL</font>>];
