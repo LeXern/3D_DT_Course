@@ -48,6 +48,8 @@ Output: two 3DBAG tiles (8-960-664, 8-968-664, LoD2.2, 3,058 buildings) combined
 
 ![Blender 5.3 window with New_building_plot_Horst.blend open, top view (screenshot taken 16 Dec 2026)](figures/track-a/a2_blender_window.jpg)
 
+![Section 5, step 10 redone on 16 Dec: OpenStreetMap exported from QGIS (Export Map to Image) as the reference image under the plot in Blender](figures/track-a/a2_blender_osm_reference.jpg)
+
 Output: `New_building_plot_Horst.qgs` (RD New), shapefiles `New_building_outline`, `Building`, `Water`, and the Blender file with both meshes.
 
 **Reflection**
@@ -55,7 +57,7 @@ Output: `New_building_plot_Horst.qgs` (RD New), shapefiles `New_building_outline
 - **What did you do?**
   I designed a plot on the open field north of parking P3 and the Horst pond: an elongated hexagon of 136 × 60 m, a −14 m buffer for a courtyard, the difference as a building ring, and an 8 m water connector to the pond. I exported the shapefiles and brought them into Blender (Knife Project, Merge by Distance).
 - **What did you struggle with, and how did you solve it?**
-  The tutorial's −20 m buffer would leave a 20 m courtyard in a 60 m plot, so I used −14 m to keep a realistic building depth. My first DSM crop was of the wrong area (east of campus); I checked the location against OSM and 3DBAG footprints and redid it. Knife Project needs an open 3D viewport, which a script does not have, so I reproduced it with a 2D line intersection. Because the `.qgs` was written by a script, I opened it with QGIS 3.44.7 afterwards to check it: it loads with all six layers valid. On 16 Dec, opening it interactively showed that QGIS did not recognise the project CRS the script had written (the map ran with "No CRS"), so I set it to EPSG:28992 in Project Properties and saved the project.
+  The tutorial's −20 m buffer would leave a 20 m courtyard in a 60 m plot, so I used −14 m to keep a realistic building depth. My first DSM crop was of the wrong area (east of campus); I checked the location against OSM and 3DBAG footprints and redid it. Knife Project needs an open 3D viewport, which a script does not have, so I reproduced it with a 2D line intersection. Because the `.qgs` was written by a script, I opened it with QGIS 3.44.7 afterwards to check it: it loads with all six layers valid. On 16 Dec, opening it interactively showed that QGIS did not recognise the project CRS the script had written (the map ran with "No CRS"), so I set it to EPSG:28992 in Project Properties and saved the project. For the reference image (step 10) I first used an image built from AHN and 3DBAG, because OpenStreetMap tiles could not be downloaded in the workspace I used. On 16 Dec I redid the step as in the tutorial: in QGIS I showed only the OpenStreetMap layer and used Project → Import/Export → Export Map to Image with the extent 255420–255900 × 473260–473620 (480 × 360 m), then replaced the image in Blender (Image → Replace). Instead of scaling it by eye with S and G, I kept the image at its known extent, and the connector ends exactly at the Horst pond.
 - **How useful is it for your own digital twin? Will you use it in your final?**
   Moderately. I am not designing buildings, but the same QGIS operations (buffers, differences, RD New, shapefile/GeoPackage export) are what I need to build the campaign-site outline, the bike-loop buffer and the road-segment validation blocks.
 
