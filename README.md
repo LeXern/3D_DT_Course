@@ -6,11 +6,11 @@
 
 **Midterm:** [plan](midterm/ANSWERS.md) · [exercises, Track A + Track B](midterm/EXERCISES.md)
 
-> **Note on dates:** Exercises 1–3 were done on 6 Dec 2026 (the original files are on my laptop). I set up this repository on 15 Dec 2026 and added their results and reflections then. Exercises 4, 8 and 9 and the midterm plan were done on 15 Dec 2026, and Exercise 5 (Twinmotion) on 16 Dec 2026. On 16 Dec 2026 I also did some tutorial steps again by clicks: the TerreSculptor step (Ex1), the OpenStreetMap reference image (Ex2), measuring road widths and rebuilding the roads (Ex4), and Sections 15–16 (Ex9).
+> **Note on dates:** Exercises 1–3 were done on 6 Dec 2026 (the original files are on my laptop). I set up this repository on 15 Dec 2026 and added their results and reflections then. Exercises 4, 8 and 9 and the midterm plan were done on 15 Dec 2026, and Exercise 5 (Twinmotion) on 16 Dec 2026.
 
 ## How to use this repository
 
-> **New to GitHub?** Read the step-by-step [Getting Started with GitHub guide](GITHUB_GUIDE.md). It explains every step with pictures and takes about 20 minutes. You don't need to install anything.
+> **New to GitHub?** Read the step-by-step [Getting Started with GitHub guide](GITHUB_GUIDE.md). It explains every step with pictures. You don't need to install anything.
 
 ![Overview: fork the course repository, work in your fork in the browser or on your computer, and hand in the link in Canvas](docs/images/workflow.svg)
 
