@@ -74,7 +74,7 @@ roads["Buffered"] = None
 to_gpkg(roads, "roads_clipped")
 
 # S4 Steps 14-19: buffer each road type with half its width (flat end caps)
-# Full widths in metres, measured on the PDOK 8 cm aerial photo for typical campus examples
+# Full widths in metres: my estimates of typical widths per road type (not measured; the tutorial measures them, e.g. in Google Earth)
 WIDTH = {
     "primary": 9.0,          # Hengelosestraat (2 lanes + markings)
     "secondary": 7.5, "tertiary": 6.5,
