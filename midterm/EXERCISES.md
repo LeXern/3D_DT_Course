@@ -153,6 +153,12 @@ Code: [`figures/track-b/code/ex8_twin_twekkelerveld/`](figures/track-b/code/ex8_
 - **How useful is it for your own digital twin? Will you use it in your final?**
   Very. I will reuse the architecture pattern directly: a manifest that holds all area knowledge, cached raw downloads, provenance per column, and "figures of record" as the only source for numbers in my report and presentation. My PM2.5 twin is the opposite case to Twekkelerveld: it is built around **measured** values (static, bike and UAV sensors), with kriging-modelled values and their uncertainty kept clearly apart, which this exercise showed is what makes a twin trustworthy.
 
+**Part 7 answers (the part the workbook asks to hand in)**
+
+- **Question 18 – where is area knowledge written down?** Almost all of it is in `area_manifest.json` (boundary, codes, CBS figures, assumptions, sources). Outside it: the buurt code `BU01530301` is hard-coded in `01_area.py` (the manifest is written from it), the output name `twin_twekkelerveld.gpkg` is in `twin_utils.py`, the CBS collection year (`wijken-en-buurten-2024`) is in the service URL in `twin_utils.py`, and the licences I typed into the manifest are overwritten when parts 1 and 3 run again. The cached downloads in `data/raw` are also area-specific, but `01_area.py` refuses a cache from another buurt. For Aadorp (Almelo) tomorrow I would move the buurt code and the output name into the manifest (or a command-line argument), look up Aadorp's code in the CBS table, clear `data/raw`, re-enter the licences, and check whether the assumptions still fit a village with mostly sloped roofs and owner-occupied houses (PV usable fraction, CBS averages per dwelling).
+- **Question 19 – classes of the 33 columns.** 6 registered, 0 measured, 15 modelled, 11 derived, 1 assumed (see point 4 above): a planner gets estimates built on registers, not observations, so every decision figure needs its class and its assumption shown next to it.
+- **Question 20 – one validation with open data.** The modelled gas use per building (CBS average per dwelling × dwellings) can be checked against the measured annual gas use per postcode range that Dutch grid operators publish as open small-consumption data. I would sum the modelled values per postcode range, join them to the measured values, and report the error per range and for the whole buurt in `figures_of_record.json`. Ranges with large errors would show where the "average dwelling" assumption fails, for example in blocks with many small rental flats.
+
 ### Exercise B2: Sensor data integration
 
 **Result**
@@ -160,6 +166,14 @@ Code: [`figures/track-b/code/ex8_twin_twekkelerveld/`](figures/track-b/code/ex8_
 ![The Enschede temperature twin served by FastAPI: sensor panel and map](figures/track-b/b2_sensor_twin_page.jpg)
 
 Output: [response of my own `/api/twin` endpoint](figures/track-b/b2_api_twin_response.json). Code: [`figures/track-b/code/ex9_enschede_sensor_twin/`](figures/track-b/code/ex9_enschede_sensor_twin/) (`main.py`, `config.json`, `static/`) (RIVM Samen Meten box SMC_19460, temperature datastream 55965).
+
+**Sections 15 and 16 (experiments and a second sensor, 16 Dec)**
+
+![Section 15: threshold set to 5 °C and stale_hours to 0 – the same 7.3 °C reading is now "Above teaching threshold" and labelled old](figures/track-b/b2_section15_threshold_stale.jpg)
+
+![Section 16: the same code switched to OHN_tw-5004 (Thing 12337, datastream 56014) – a recent observation, 10.6 °C at 11:00 UTC](figures/track-b/b2_section16_ohn_tw5004.jpg)
+
+In Section 15 I changed the browser refresh to 30 s, the upstream request interval to 600 s, the threshold to 5 °C and `stale_hours` to 0, restarted, and then restored all four values. Only the interpretation changed (label and colour), never the measurement. In Section 16 I pointed `config.json` at the Ohnics box OHN_tw-5004 on campus; the marker, sensor model (DS18B20) and reading changed without touching the code, and the observation was recent. Checkpoint Task 1: the application works with any SensorThings temperature datastream because everything that identifies the source (Thing ID, Datastream ID) is in `config.json`, and the backend checks unit, property and location instead of assuming them; to connect another box you change those two IDs (and, for permanent use, `twin_id` in `main.py`). I restored the original SMC_19460 configuration afterwards so the files match the result above.
 
 **Reflection**
 
