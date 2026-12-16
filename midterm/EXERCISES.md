@@ -105,7 +105,7 @@ Output: `New_building_Horst_3D.blend` and `New_building_Horst_3D.fbx` (Z up).
 | service | parking aisle | 5.4 | 4.0 |
 | cycleway | Hengelosestraat cycle path | 3.3 | 3.0 |
 
-Not measured (estimates kept): unclassified 5.5 m, living street 5 m, track 3 m, pedestrian 4 m, footway, path and steps 2 m.
+Measured with the QGIS Measure Line tool on Esri World Imagery, one place per type. The cycleway width comes from a colour profile across the red path, scaled with the Measure Line tool (3.0–3.7 m, middle value 3.3 m). Not measured (estimates kept): unclassified 5.5 m, living street 5 m, track 3 m, pedestrian 4 m, footway, path and steps 2 m.
 
 Code: [`figures/track-a/code/ex4/`](figures/track-a/code/ex4/). Output: `project_boundary.shp`, `parking.shp`, `roads_main/local/service/cycle/foot.shp` (RD New), `UT_campus_road_network.blend` and `.fbx` (X forward, Z up).
 

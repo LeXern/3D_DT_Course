@@ -29,7 +29,7 @@
 | --- | --- |
 | What is the goal of the Digital Twin? | Share air-quality data from low-cost sensors of citizens and municipalities. |
 | What questions can it answer? | What a sensor measured and when; how it compares with reference stations; where the sensors are. |
-| What is positive? | About 4,000 public sensors; an OGC SensorThings API that my thesis and Exercise 9 use directly; calibration against the national network. |
+| What is positive? | About 4,000 sensors (de Ruiter et al., 2024); an OGC SensorThings API that my thesis and Exercise 9 use directly; calibration against the national network. |
 | What would you have done differently? | Add an interpolated surface, uncertainty *between* sensors, and height. My twin fills this gap. |
 | Who are the target audience and stakeholders? | Citizen initiatives, municipalities, RIVM, researchers. |
 | How are outcomes measured? | Number of active sensors, data availability, agreement with reference stations. |
@@ -60,10 +60,10 @@ To show how well PM2.5 can be mapped **at ground level and at height** with each
 
 | Stakeholder | Who are they? | What would make them happy? | What do they demand from a Digital Twin? | Geoinformation literacy (low / medium / high) | Domain knowledge of the theme (low / medium / high) |
 | --- | --- | --- | --- | --- | --- |
-| **Primary user:** campaign planner | Plans low-cost monitoring, for example an Enschede air-quality officer who works with Samen Meten, or me | Knowing which mix of platforms is worth it and where to measure next | Error and uncertainty per combination; where each value comes from | Medium: uses viewers, not code | High |
-| Thesis supervisors (ITC) | Owners of the method | Results that can be repeated | Measured and modelled values kept apart; validation on data kept apart | High | High |
-| ITC UAV centre (pilot) | Flies the drone, owns the logs | Safe flights | Heights of obstacles; no publication without agreement | High | Medium |
-| Samen Meten / AD4GD community | Provide and reuse data | Results that come back to them | A standard interface | High | High |
+| **Primary user:** campaign planner | Plans low-cost monitoring, for example an Enschede air-quality officer who works with Samen Meten (I am also a user, for my next thesis campaign) | Knowing which mix of platforms is worth it and where to measure next | Error and uncertainty per combination, explained simply; where each value comes from | Medium: uses viewers, not code | Medium to high: knows air quality, not kriging |
+| Thesis supervisors (ITC) | Guide and assess the thesis method | Results that can be repeated | Measured and modelled values kept apart; validation on data kept apart | High | High |
+| ITC UAV centre (pilot) | Flies the drone, holds the flight logs | Safe flights | Heights of obstacles; no publication without agreement | High | Low |
+| Samen Meten network (RIVM, citizen sensor groups) | Provide and reuse sensor data | Results that come back to them | A standard interface | Low to medium (RIVM staff: high) | Medium (RIVM staff: high) |
 
 **Summary of the user requirements: what are the expected outcomes and measurements?**
 
@@ -84,7 +84,7 @@ For each combination – static only (S), S+bike, S+UAV, all three – a ground 
 
 ### 1.2 Requirements and functionalities (worked backwards from the question)
 
-Decision → question → indicators → functionalities (Cárdenas-León et al., 2026a). Priorities: MoSCoW.
+Decision → question → indicators → functionalities (Cárdenas-León et al., 2026). Priorities: MoSCoW.
 
 | Need | Indicator | Functionality | Priority |
 | --- | --- | --- | --- |
@@ -104,9 +104,9 @@ Decision → question → indicators → functionalities (Cárdenas-León et al.
 
 | Data needed | Purpose in the Digital Twin | Available? (yes / no / partly) | Open source or proprietary | Source and link | How you will collect or access it | Format | Licence | Share publicly? |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Static nodes: 6 senseBox:home (SDS011, T/RH) | Ground observations, F2, I1, I8 | Partly (2 nodes in the test; 6 for the sessions) | Open | openSenseMap, via LoRaWAN → TTN | API / CSV export, every 60 s during sessions | CSV, UTC | PDDL 1.0 | Yes |
-| senseBox:bike (SPS30) | Ground observations on the loop (S+B) | Partly (test campaign) | Open | senseBox:bike app → openSenseMap | CSV export per ride | CSV, UTC | PDDL 1.0 once published | Yes, after cutting the start and end (my own route) |
-| UAV PM (Winsen ZEHS04) + drone positions (PX4 logs) | Observations at 10–45 m (S+U), I4–I5 | Partly (test campaign) | Restricted | ITC UAV centre | Logger CSV per flight; `.ulg` logs from the pilot | CSV (local time), ULG | To agree with the UAV centre and supervisors | **Not yet**: described in `final/data/README.md`; only summaries |
+| Static nodes: 6 senseBox:home (SDS011, T/RH) | Ground observations, F2, I1, I8 | Partly (2 nodes in the test campaign; 6 in the 16 Dec main campaign) | Open | openSenseMap, via LoRaWAN → TTN | API / CSV export, every 60 s during sessions | CSV, UTC | PDDL 1.0 | Yes |
+| senseBox:bike (SPS30) | Ground observations on the loop (S+B) | Partly (test campaign, 16 Dec main campaign) | Open | senseBox:bike app → openSenseMap | CSV export per ride | CSV, UTC | PDDL 1.0 once published | Yes, after cutting the start and end (my own route) |
+| UAV PM (Winsen ZEHS04) + drone positions (PX4 logs) | Observations at 10–45 m (S+U), I4–I5 | Partly (test campaign, 16 Dec main campaign) | Restricted | ITC UAV centre | Logger CSV per flight; `.ulg` logs from the pilot | CSV (local time), ULG | To agree with the UAV centre and supervisors | **Not yet**: described in `final/data/README.md`; only summaries |
 | Background unit Ohnics OHN-2 (tw-5005) | Background correction | Partly | Registered on Samen Meten, but no public observations yet (checked 15 Dec); minute data needs a login | Twente Ohnics dashboard | CSV (per minute) | CSV, UTC | Not stated | Only summaries (login details never in the repository) |
 | Campus Ohnics tw-4222, tw-5004 | Live comparison (I8) | Yes | Open | Samen Meten SensorThings API | API, hourly | JSON | To confirm on the portal | Yes, with credit |
 | RIVM NL10821 (Palas Fidas 200), 4.6 km away | Co-location reference, I8 | Yes | Open | Luchtmeetnet API | API, hourly | JSON | RIVM LML hourly data: CC BY 4.0 | Yes, with credit |
@@ -183,13 +183,13 @@ An answer based on evidence to "is it worth adding bike and/or UAV data, and whe
 
 ## 5. Work plan, risks and fallback
 
-Final: 29 Jan. Presentation: 22 Jan – a **recorded video** (this is allowed), because I am abroad from 29 Dec to 21 Jan (I land the evening before) and I present for another course that day. I cannot do fieldwork while I am away, so I start building on the test campaign.
+Final: 29 Jan. Presentation: 22 Jan – a **recorded video** (this is allowed), because I am abroad from 29 Dec to 21 Jan (I land the evening before) and I present for another course that day. I cannot do fieldwork while I am away, so I start building on the test campaign and the 16 Dec main campaign.
 
 | Week | Dates | Work | Deliverable |
 | --- | --- | --- | --- |
-| 51 | 16–20 Dec | Midterm; data approvals; load test campaign + co-location; live data import | Data in PostGIS, data README |
+| 51 | 16–20 Dec | Midterm; data approvals; load test campaign, 16 Dec main campaign + co-location; live data import | Data in PostGIS, data README |
 | 52 | 21–28 Dec | pygeoapi; Cesium scene (trees, buildings); F6 | Service v0.1 (tag) |
-| 1 | 29 Dec–4 Jan | (abroad) ground kriging per combination on the test data; `predictions` | Grids S, S+B, S+U, S+B+U |
+| 1 | 29 Dec–4 Jan | (abroad) ground kriging per combination on the 16 Dec campaign (and the test data); `predictions` | Grids S, S+B, S+U, S+B+U |
 | 2 | 5–11 Jan | (abroad) vertical adjustment + baseline; F4, F5 | Interface v0.2 |
 | 3 | 12–18 Jan | (abroad) indicator panel, HOW documentation; record the presentation video | Draft final, video |
 | 4 | 19–25 Jan | Submit the video by 22 Jan 17:00; Q&A; add any new session that was flown | Presentation |
@@ -197,7 +197,7 @@ Final: 29 Jan. Presentation: 22 Jan – a **recorded video** (this is allowed), 
 
 | Risk | Likelihood | Fallback |
 | --- | --- | --- |
-| No session flown before the final (pilot, weather) | High | Use the 13 Nov test campaign; add new sessions through the same pipeline |
+| No more sessions flown before the final (pilot, weather) | High | Use the 16 Dec main campaign and the 13 Nov test campaign; add new sessions through the same pipeline |
 | Only 1–2 flights | High | Indicators per flight; 4 columns × 8 levels allow leaving one column out; shown as a demonstration |
 | Too few points for a variogram | High | Use a nugget-only variogram or one fitted on the bike data; report the wider SD |
 | Differences between sensors larger than real differences (seen in the test) | High | Show it: treat the offsets as uncertainty, compare with a plain mean (I1) |
@@ -208,6 +208,6 @@ Final: 29 Jan. Presentation: 22 Jan – a **recorded video** (this is allowed), 
 ## References
 
 Biljecki, F., Ledoux, H., & Stoter, J. (2016). An improved LOD specification for 3D building models. *Computers, Environment and Urban Systems, 59*, 25–37.
-Cárdenas-León, I., Nourian, P., Koeva, M., & Pfeffer, K. (2026a). Where to start with urban digital twins? Backward-chaining key indicators for cross-sector water, heat, and housing impact analysis. *Computers, Environment and Urban Systems, 131*, 102512.
-RIVM (2024). *Data, dialoog en infrastructuur: de opbrengst van acht jaar Samen Meten* (RIVM-rapport 2024-0186).
+Cárdenas-León, I., Nourian, P., Koeva, M., & Pfeffer, K. (2026). Where to start with urban digital twins? Backward-chaining key indicators for cross-sector water, heat, and housing impact analysis. *Computers, Environment and Urban Systems, 131*, 102512.
+De Ruiter, H., Hendricx, W., Volten, H., Verhoeven, E., & Woutersen, A. (2024). *Data, dialoog en infrastructuur: de opbrengst van acht jaar Samen Meten* (RIVM-rapport 2024-0186). RIVM. https://doi.org/10.21945/RIVM-2024-0186
 openSenseMap data licence: https://sensebox.de/en/opensensemap (PDDL 1.0).
