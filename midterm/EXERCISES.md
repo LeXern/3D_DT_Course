@@ -101,7 +101,26 @@ Code: [`figures/track-a/code/ex4/`](figures/track-a/code/ex4/). Output: `project
 
 ### Exercise A5: Using Twinmotion to visualise data
 
-_Result and reflection: to be added on 16 Dec._
+**Result**
+
+![Twinmotion 2027.1 window with the scene and the video timeline (screenshot taken 16 Dec 2026)](figures/track-a/a5_twinmotion_window.jpg)
+
+![Video frame: the new building from A2/A3 on its plot, with the A4 roads and the A1 3DBAG buildings](figures/track-a/a5_video_building.jpg)
+
+![Video frame: low pass over the campus](figures/track-a/a5_video_oblique.jpg)
+
+Video (30 s, here re-encoded to 720p): [a5_twinmotion_video_720p.mp4](figures/track-a/a5_twinmotion_video_720p.mp4). The full 1080p export (225 MB) and the project `UT_campus_Twinmotion.tm` are kept locally, as they are too large for GitHub.
+
+Output: one Twinmotion scene with the A1 AHN heightmap as landscape, the A1 3DBAG LoD2.2 buildings, the A4 road network and the A3 building, plus a 30 s, 9-keyframe video (overview → the new building → a low pass → top view).
+
+**Reflection**
+
+- **What did you do?**
+  In Twinmotion 2027.1 I imported the A1 heightmap as a landscape (largest dimension 2000 m, the true size of my 1 × 2 km crop, amplitude 2 m as in the tutorial), then the A4 roads (FBX), the A1 3DBAG buildings (OBJ) and the A3 building (FBX). I gave the road classes their own colours (dark asphalt for main and local roads, red for cycle paths as in the Netherlands, light paving for footpaths), set up a video with nine keyframes and exported it as MP4. Like the other exercises, this was done with an AI assistant (Claude), which this time operated Twinmotion's interface on my laptop.
+- **What did you struggle with, and how did you solve it?**
+  Instead of moving each model by eye against a map, as the tutorial does, I placed them with the offsets I had written down in A1–A4: the roads and 3DBAG share the A1 origin, the building has the A2 origin (−439.28 m, +88.19 m from it; Twinmotion's Y axis is flipped relative to Blender's), and the landscape is centred on its crop centre (−584.28 m, −189.81 m). Everything then lined up without manual nudging (I checked it against parking P3 next to the plot, and the plot sits on the open field in the AHN data), which shows why writing down the georeference offsets in A1 was worth it. The OBJ came in at 1/100 of its size and lying on its side (Twinmotion read metres as centimetres and kept the OBJ's Y-up), so it needed a scale of 10000 % and a 90° rotation; the FBX files did not. Heights needed one offset: the A1/A4 models are at NAP − 36.667 m, so I raised them by 6.667 m to sit about 1 m above the flattened landscape. Dragging library materials onto objects did not work under the remote control, so I set the road colours with the material Tint instead of using Twinmotion's asphalt textures. The DSM heightmap is a weak terrain: with 2 m amplitude the trees and buildings become low bumps, and outside the 1 × 2 km crop there is only the default ground. I did not do the optional water digging, vegetation painting and animated paths (Sections 6.4–6.7 and 8).
+- **How useful is it for your own digital twin? Will you use it in your final?**
+  Not as the twin itself: my twin has to serve live data through OGC API – Features and a CesiumJS interface, which Twinmotion does not do. It is useful for communication. A short flythrough of the campus, the bike loop and the sensor and drone positions is a good way to open my recorded presentation, and the same alignment lesson applies to CesiumJS: everything must share one georeference, and an AHN **DTM**, not a DSM, should be the ground.
 
 ---
 

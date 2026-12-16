@@ -6,7 +6,7 @@
 
 **Midterm:** [plan](midterm/ANSWERS.md) · [exercises, Track A + Track B](midterm/EXERCISES.md)
 
-> **Note on dates:** Exercises 1–3 were done on 6 Dec 2026 (original files kept locally); this repository was set up on 15 Dec 2026, when their results and the reflections were added. Exercises 4, 8 and 9 and the midterm plan were done on 15 Dec 2026.
+> **Note on dates:** Exercises 1–3 were done on 6 Dec 2026 (original files kept locally); this repository was set up on 15 Dec 2026, when their results and the reflections were added. Exercises 4, 8 and 9 and the midterm plan were done on 15 Dec 2026, and Exercise 5 (Twinmotion) on 16 Dec 2026.
 
 ## How to use this repository
 
