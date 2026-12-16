@@ -1,0 +1,7 @@
+Imported objects: ['8-960-664-LoD22-3D', '8-968-664-LoD22-3D']
+Rotation after import: [(0.0, -0.0, 0.0), (0.0, -0.0, 0.0)]
+Median before (real-world RD New + NAP height, m): X=256329.844 Y=473735.656 Z=36.667
+Median after setting 0: (-245.5628, -175.4651, 0.0001)
+Rotation after step 9: (0.0, -0.0, 0.0)
+Objects after Separate by Loose Parts: 3381
+Residual removed: (-245.5653, -175.4657, 0.0001); median now: (0.0, 0.0, 0.0)

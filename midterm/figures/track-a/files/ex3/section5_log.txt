@@ -1,0 +1,23 @@
+Opened New_building_plot_Horst.blend: Building 16 vertices / 8 faces (flat, Z = 0)
+Step 2 prep - loop cuts: north wing cut twice, middle part 24 m x 14 m; footprint now 10 faces
+Water passage face: 112 m2
+Step 3: ground floor extruded 4 m without the passage face -> 8 m wide opening under the south wing for the water, 2 side walls + soffit closed
+  ground floor: 9 bottom faces kept at Z = 0
+Step 1: 4 floors of 4 m (Extrude, Move Z 4) -> main height 16 m
+Step 2: middle of the north wing extruded 2 more floors -> 24 m
+Step 5: first materials - Plinth (ground floor), Facade_Brick (floors 1-3), Tower_Cladding (floors 4-5 of the higher block), Roof, Concrete (underside, passage)
+  removed 30 loose edges left inside the building by the extrusions
+Step 4: Merge by Distance (0.001 m) removed 0 vertices
+Roof: main roof inset 0.4 m and lowered 0.6 m -> parapet
+Roof: higher block roof inset 0.4 m and lowered 0.6 m -> parapet
+Step 6: horizontal edges of 86 facade panels subdivided -> 834 window bays of about 3 m
+Step 7: entrance - 4 ground-floor bays of the north facade extruded 3 m outwards into a glass vestibule (12 m wide)
+Step 6: windows - 187 ground floor (inset 0.30 m), 591 upper floor (0.60 m), 52 higher block (0.40 m); each with a 0.08 m frame and the glass set 0.15 m back
+Step 8: Merge by Distance removed 0 vertices
+Step 8: Delete Loose removed 11 edges and 0 vertices (left inside by the roof and entrance extrusions)
+Step 8: normals recalculated outside; non-manifold edges 0, inconsistent edges 0, signed volume 65,608 m3 (outward)
+Final mesh: 11075 vertices, 21974 edges, 10899 faces
+Area per material (m2): Glass 4,274, Concrete 4,267, Roof 4,263, Facade_Brick 4,131, Window_Frame 1,783, Plinth 779, Coping 257, Tower_Cladding 255
+Step 8: Smart UV Project -> UV map 'UVMap' with 43948 loops
+Saved New_building_Horst_3D.blend
+Step 9: exported New_building_Horst_3D.fbx (438 kB): Selected Objects, Forward X, Up Z

@@ -1,0 +1,10 @@
+Objects after deleting the defaults: 0
+Georeference origin (RD New): X=255645 Y=473472; add these to Blender X/Y to get RD coordinates
+Imported Building: 12 vertices, 12 edges, 2 faces
+Imported Water: 12 vertices, 12 edges, 2 faces
+Water: M > By Distance removed 2 vertices -> 10 vertices, 2 faces
+Building after deleting both faces: 12 vertices, 12 edges, 0 faces (two outlines)
+Building after F on 6 edge pairs: 12 vertices, 6 faces, area 4136.6 m2
+Knife Project: building edges 18 -> 24, faces -> 8 (new edges where the water passes under the building)
+Reference image: reference_Horst_north_x255420-255900_y473260-473620.png, 480 x 360 m, placed by its RD extent (no manual S/G needed), Z = -1
+Saved New_building_plot_Horst.blend

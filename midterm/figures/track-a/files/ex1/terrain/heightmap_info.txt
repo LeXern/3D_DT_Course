@@ -1,0 +1,17 @@
+Scripted stand-in for Section 4 (TerreSculptor not installed). Source: AHN3 DSM 0.5 m, R_34FN2.TIF
+Crop (Figure 4-5): pixel cols 0-1999, rows 500-4499 = RD New x 255000-256000, y 472750-474750 (1000 x 2000 m)
+NoData (3.4028235e38) in crop: 4.04 % -> filled with nearest valid height
+Height range (NAP, m): black 0 = 25.211, white 65535 = 92.163  (range 66.952 m)
+Resampled 2000x4000 -> 2017x4033 (Step 13 / Unreal Engine size), bilinear, 16-bit grayscale PNG
+Real pixel spacing after resample: 0.4960 m (x), 0.4960 m (y)
+Not inverted, not altitude-compressed; heights are true (no Y-spacing exaggeration/reduction).
+
+16 Dec 2026 - Section 4 redone in TerreSculptor 4.8 (demo mode), following the tutorial exactly:
+import TIF with default settings, X/Y spacing 50, H spacing 50, H scale 50, Invert, Crop left 0 top 500 width 2000 length 4000,
+H spacing 4 (terrain height 1.99 m), Unreal Engine sizes, Resample to 2017x4033, Export PNG 16-bit grayscale
+-> UT_campus_DSM_heightmap_2017x4033_TerreSculptor.png
+Result: 95 % of pixels are 65534 (flat white); only the 3.6 % NoData holes (AHN void value 3.4028235e38) are dark.
+TerreSculptor scales the height range including the void value, so the real terrain (25-92 m NAP) collapses to one level;
+Invert only makes this look plausible. Re-importing with 'Fill voids' ticked did not remove the voids either.
+Correlation with the scripted heightmap: 0.09. The scripted heightmap (voids filled with the nearest valid height) stays the one used in Ex5.
+Side by side (left TerreSculptor, right scripted, both 1-99 % stretched): terresculptor_vs_scripted_preview.png

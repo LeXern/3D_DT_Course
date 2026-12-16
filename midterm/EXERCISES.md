@@ -9,7 +9,7 @@
 - [x] **Track B – advanced (programming needed):** cross-domain digital twin and sensor data integration
 - [x] **Bonus:** I completed both tracks
 
-> **How I worked.** I am a GeoAI (M-GEO) student and I work a lot in code. I tried some steps with scripts, and some by manually using the software. An AI assistant (Claude) helped me: it assisted in writing and running scripts with me, while I followed and made the decisions. The results were checked in the software itself. Scripts make every step repeatable: for example, I could rerun Exercise 8 and check that my numbers match the reference run exactly. When a step was done differently from the tutorial, the reflection says so and why. On my laptop, each exercise folder also has a README with the exact steps and logs.
+> **How I worked.** I am a GeoAI (M-GEO) student and I work a lot in code. I tried some steps with scripts, and some by manually using the software. An AI assistant (Claude) helped me: it assisted in writing and running scripts with me, while I followed and made the decisions. The results were checked in the software itself. Scripts make every step repeatable: for example, I could rerun Exercise 8 and check that my numbers match the reference run exactly. When a step was done differently from the tutorial, the reflection says so and why. The Track A files (models, shapefiles, scripts, logs and a README with the exact steps per exercise) are in [`figures/track-a/files/`](figures/track-a/files/).
 
 ---
 
@@ -29,7 +29,7 @@
 
 ![Left: the TerreSculptor export, made exactly as in the tutorial. Right: my scripted heightmap. Both with stretched contrast (1–99 %). The TerreSculptor version is almost all flat white; only the missing-data holes show](figures/track-a/a1_terresculptor_vs_scripted.png)
 
-Output: two 3DBAG tiles (8-960-664, 8-968-664, LoD2.2, 3,058 buildings) combined into one `UT_campus_3DBAG_LoD22.blend` / OBJ; AHN3 DSM tile R_34FN2 cropped to the campus and saved as a 16-bit heightmap.
+Output: two 3DBAG tiles (8-960-664, 8-968-664, LoD2.2, 3,058 buildings) combined into one [`UT_campus_3DBAG_LoD22.blend`](figures/track-a/files/ex1/buildings/UT_campus_3DBAG_LoD22.blend) / [OBJ](figures/track-a/files/ex1/buildings/UT_campus_3DBAG_LoD22_combined.obj); AHN3 DSM tile R_34FN2 cropped to the campus and saved as a [16-bit heightmap](figures/track-a/files/ex1/terrain/UT_campus_DSM_heightmap_2017x4033_16bit.png) (the [TerreSculptor export](figures/track-a/files/ex1/terrain/UT_campus_DSM_heightmap_2017x4033_TerreSculptor.png) is kept for comparison). Files and scripts: [`files/ex1/`](figures/track-a/files/ex1/). The raw AHN tile (490 MB) and 3DBAG tiles are not included; they can be downloaded again from AHN and 3dbag.nl.
 
 **Reflection**
 
@@ -54,7 +54,7 @@ Output: two 3DBAG tiles (8-960-664, 8-968-664, LoD2.2, 3,058 buildings) combined
 
 ![Section 5, step 10: OpenStreetMap exported from QGIS (Export Map to Image), used as the reference image under the plot in Blender](figures/track-a/a2_blender_osm_reference.jpg)
 
-Output: `New_building_plot_Horst.qgs` (RD New), shapefiles `New_building_outline`, `Building`, `Water`, and the Blender file with both meshes.
+Output: [`New_building_plot_Horst.qgs`](figures/track-a/files/ex2/qgis/New_building_plot_Horst.qgs) (RD New), shapefiles `New_building_outline`, `Building`, `Water`, and [the Blender file](figures/track-a/files/ex2/blender/New_building_plot_Horst.blend) with both meshes and the OpenStreetMap reference image next to it. Files and scripts: [`files/ex2/`](figures/track-a/files/ex2/).
 
 **Reflection**
 
@@ -75,7 +75,7 @@ Output: `New_building_plot_Horst.qgs` (RD New), shapefiles `New_building_outline
 
 ![Blender 5.3 window with New_building_Horst_3D.blend open (screenshot taken 16 Dec 2026)](figures/track-a/a3_blender_window.jpg)
 
-Output: `New_building_Horst_3D.blend` and `New_building_Horst_3D.fbx` (Z up).
+Output: [`New_building_Horst_3D.blend`](figures/track-a/files/ex3/New_building_Horst_3D.blend) and [`New_building_Horst_3D.fbx`](figures/track-a/files/ex3/New_building_Horst_3D.fbx) (Z up). Files and scripts: [`files/ex3/`](figures/track-a/files/ex3/).
 
 **Reflection**
 
@@ -107,7 +107,7 @@ Output: `New_building_Horst_3D.blend` and `New_building_Horst_3D.fbx` (Z up).
 
 Measured with the QGIS Measure Line tool on Esri World Imagery, one place per type. The cycleway width comes from a colour profile across the red path, scaled with the Measure Line tool (3.0–3.7 m, middle value 3.3 m). Not measured (estimates kept): unclassified 5.5 m, living street 5 m, track 3 m, pedestrian 4 m, footway, path and steps 2 m.
 
-Code: [`figures/track-a/code/ex4/`](figures/track-a/code/ex4/). Output: `project_boundary.shp`, `parking.shp`, `roads_main/local/service/cycle/foot.shp` (RD New), `UT_campus_road_network.blend` and `.fbx` (X forward, Z up).
+Code: [`figures/track-a/code/ex4/`](figures/track-a/code/ex4/). Output: `project_boundary.shp`, `parking.shp`, `roads_main/local/service/cycle/foot.shp` (RD New, in [`files/ex4/qgis/`](figures/track-a/files/ex4/qgis/)), [`UT_campus_road_network.blend`](figures/track-a/files/ex4/blender/UT_campus_road_network.blend) and [`.fbx`](figures/track-a/files/ex4/blender/UT_campus_road_network.fbx) (X forward, Z up), all with the measured widths.
 
 **Reflection**
 
@@ -128,7 +128,7 @@ Code: [`figures/track-a/code/ex4/`](figures/track-a/code/ex4/). Output: `project
 
 ![Video frame: low flight over the campus](figures/track-a/a5_video_oblique.jpg)
 
-Video (30 s, here made smaller to 720p): [a5_twinmotion_video_720p.mp4](figures/track-a/a5_twinmotion_video_720p.mp4). The full 1080p export (149 MB) and the project `UT_campus_Twinmotion.tm` are on my laptop, because they are too large for GitHub.
+Video (30 s, here made smaller to 720p): [a5_twinmotion_video_720p.mp4](figures/track-a/a5_twinmotion_video_720p.mp4). The full 1080p export (149 MB) and the project `UT_campus_Twinmotion.tm` (153 MB) are not in the repository, because GitHub does not accept files over 100 MB. Settings and positions: [`files/ex5/README.md`](figures/track-a/files/ex5/README.md).
 
 Output: one Twinmotion scene with the A1 AHN heightmap as landscape, the A1 3DBAG LoD2.2 buildings, the A4 roads (measured widths) and the A3 building, all with library materials. It also has water in the courtyard, a bicycle path with riders, birch trees and benches, and a 30 s video with 9 keyframes (overview → the new building → a low flight → top view).
 
