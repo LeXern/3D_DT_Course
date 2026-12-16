@@ -153,7 +153,7 @@ Every observation is linked through one **key set**: device ID, session ID, UTC 
 - **Used (consumed):** openSenseMap REST API, RIVM Samen Meten **OGC SensorThings API**, Luchtmeetnet API, 3DBAG **3D Tiles**, PDOK **WCS** (AHN) and **WMTS** (BRT), OSM **Overpass API**.
 - **Provided:** an **OGC API – Features** service (pygeoapi) with the collections `nodes`, `observations`, `predictions` (points with value, SD, combination, session, height level) and `indicators`, as GeoJSON with an OpenAPI description. QGIS, dashboards or an AI agent can use it.
 - **Why:** each layer can be replaced on its own, and every client – also my own interface – reads the same numbers from one service.
-  - *Compared with a game-engine twin* (Twinmotion/Unreal): it looks better, but it gives no service, handles hourly data and uncertainty badly, and gives a video instead of results you can query. It is still useful for the presentation video.
+  - *Compared with a game-engine twin* (Twinmotion/Unreal): it looks better, but it gives no service, handles hourly data and uncertainty badly, and gives a video instead of results you can query. It is still useful for a short flythrough in a presentation.
   - *Compared with OGC SensorThings (FROST) as the service I provide:* very good for observations, and RIVM uses it, but it is a heavy Java system and it cannot hold prediction grids. OGC API – Features holds both in one light Python server.
 
 ### 3.6 3D representation: which level of detail does the user need?
@@ -183,16 +183,16 @@ An answer based on evidence to "is it worth adding bike and/or UAV data, and whe
 
 ## 5. Work plan, risks and fallback
 
-Final: 29 Jan. Presentation: 22 Jan – a **recorded video** (this is allowed), because I am abroad from 29 Dec to 21 Jan (I land the evening before) and I present for another course that day. I cannot do fieldwork while I am away, so I start building on the test campaign and the 16 Dec main campaign.
+Final: 29 Jan. Presentation: 22 Jan. I start building on the test campaign and the 16 Dec main campaign, and add new sessions when they are flown.
 
 | Week | Dates | Work | Deliverable |
 | --- | --- | --- | --- |
 | 51 | 16–20 Dec | Midterm; data approvals; load test campaign, 16 Dec main campaign + co-location; live data import | Data in PostGIS, data README |
 | 52 | 21–28 Dec | pygeoapi; Cesium scene (trees, buildings); F6 | Service v0.1 (tag) |
-| 1 | 29 Dec–4 Jan | (abroad) ground kriging per combination on the 16 Dec campaign (and the test data); `predictions` | Grids S, S+B, S+U, S+B+U |
-| 2 | 5–11 Jan | (abroad) vertical adjustment + baseline; F4, F5 | Interface v0.2 |
-| 3 | 12–18 Jan | (abroad) indicator panel, HOW documentation; record the presentation video | Draft final, video |
-| 4 | 19–25 Jan | Submit the video by 22 Jan 17:00; Q&A; add any new session that was flown | Presentation |
+| 1 | 29 Dec–4 Jan | Ground kriging per combination on the 16 Dec campaign (and the test data); `predictions` | Grids S, S+B, S+U, S+B+U |
+| 2 | 5–11 Jan | Vertical adjustment + baseline; F4, F5 | Interface v0.2 |
+| 3 | 12–18 Jan | Indicator panel, HOW documentation; prepare the presentation | Draft final, presentation |
+| 4 | 19–25 Jan | Presentation on 22 Jan; Q&A; add any new session that was flown | Presentation |
 | 5 | 26–29 Jan | Final runs, reflections, AI section, final tag | Final submission |
 
 | Risk | Likelihood | Fallback |
