@@ -74,21 +74,22 @@ roads["Buffered"] = None
 to_gpkg(roads, "roads_clipped")
 
 # S4 Steps 14-19: buffer each road type with half its width (flat end caps)
-# Full widths in metres: my estimates of typical widths per road type (not measured; the tutorial measures them, e.g. in Google Earth)
-# 16 Dec 2026: measured on aerial imagery in QGIS (see road_width_measurements_16dec.csv), one sample each:
-#   primary 3.7 per one-way carriageway (!), busway 7.4, tertiary 8.1, residential 5.6, service 5.4, cycleway 3.3.
-#   The exported 3D model still uses the estimates below; rebuilding with MEASURED needs a rerun of this script and of the Blender/Twinmotion steps.
-MEASURED = {"primary": 3.7, "busway": 7.4, "tertiary": 8.1, "residential": 5.6, "service": 5.4, "cycleway": 3.3}
+# Full widths in metres. Measured on aerial imagery in QGIS with the Measure Line tool (16 Dec 2026),
+# one sample per type, see road_width_measurements_16dec.csv. Types marked "estimate" were not measured.
 WIDTH = {
-    "primary": 9.0,          # Hengelosestraat (2 lanes + markings)
-    "secondary": 7.5, "tertiary": 6.5,
-    "unclassified": 5.5, "residential": 5.5, "living_street": 5.0,
-    "service": 4.0, "busway": 6.5, "bus_guideway": 6.5,
-    "cycleway": 3.0, "track": 3.0,
-    "footway": 2.0, "path": 2.0, "pedestrian": 4.0, "steps": 2.0, "bridleway": 2.0,
+    "primary": 3.7,          # measured: one one-way carriageway of Hengelosestraat (OSM has one line per direction)
+    "secondary": 7.5,        # estimate (not in this area)
+    "tertiary": 8.1,         # measured: Horstlindelaan
+    "unclassified": 5.5,     # estimate
+    "residential": 5.6,      # measured: De Zul
+    "living_street": 5.0,    # estimate
+    "service": 5.4,          # measured: parking aisle
+    "busway": 7.4,           # measured: Hengelosebaan
+    "bus_guideway": 7.4,     # same as busway
+    "cycleway": 3.3,         # measured: Hengelosestraat cycle path
+    "track": 3.0, "footway": 2.0, "path": 2.0, "pedestrian": 4.0, "steps": 2.0, "bridleway": 2.0,  # estimates
 }
-for link in ["primary", "secondary", "tertiary"]:
-    WIDTH[f"{link}_link"] = WIDTH[link] - 2
+WIDTH.update({"primary_link": 3.7, "secondary_link": 5.5, "tertiary_link": 6.1})   # ramps: one lane
 GROUP = {"primary": "main", "secondary": "main", "tertiary": "main",
          "primary_link": "main", "secondary_link": "main", "tertiary_link": "main",
          "unclassified": "local", "residential": "local", "living_street": "local",

@@ -1,0 +1,38 @@
+{
+  "parking": {
+    "rings": 152,
+    "vertices": 2612,
+    "faces": 3315,
+    "area_top_m2": 95513.2
+  },
+  "roads_cycle": {
+    "rings": 31,
+    "vertices": 3108,
+    "faces": 4556,
+    "area_top_m2": 47315.7
+  },
+  "roads_foot": {
+    "rings": 226,
+    "vertices": 10840,
+    "faces": 15948,
+    "area_top_m2": 70496.9
+  },
+  "roads_local": {
+    "rings": 27,
+    "vertices": 3064,
+    "faces": 4578,
+    "area_top_m2": 78289.8
+  },
+  "roads_main": {
+    "rings": 7,
+    "vertices": 770,
+    "faces": 1165,
+    "area_top_m2": 42540.4
+  },
+  "roads_service": {
+    "rings": 103,
+    "vertices": 4024,
+    "faces": 5804,
+    "area_top_m2": 68389.6
+  }
+}

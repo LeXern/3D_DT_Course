@@ -1,0 +1,15 @@
+highway,ways,width_m,area_m2
+busway,5,7.0,8431.0
+cycleway,84,3.0,23480.0
+footway,182,2.0,17588.0
+living_street,3,5.0,744.0
+path,378,2.0,42599.0
+pedestrian,39,4.0,11155.0
+primary,24,4.0,13358.0
+primary_link,1,4.0,298.0
+residential,77,6.0,33466.0
+service,223,5.0,70337.0
+steps,26,2.0,218.0
+tertiary,18,8.0,21179.0
+track,51,3.0,26090.0
+unclassified,76,6.0,45038.0
