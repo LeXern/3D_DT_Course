@@ -75,6 +75,10 @@ to_gpkg(roads, "roads_clipped")
 
 # S4 Steps 14-19: buffer each road type with half its width (flat end caps)
 # Full widths in metres: my estimates of typical widths per road type (not measured; the tutorial measures them, e.g. in Google Earth)
+# 16 Dec 2026: measured on aerial imagery in QGIS (see road_width_measurements_16dec.csv), one sample each:
+#   primary 3.7 per one-way carriageway (!), busway 7.4, tertiary 8.1, residential 5.6, service 5.4, cycleway 3.3.
+#   The exported 3D model still uses the estimates below; rebuilding with MEASURED needs a rerun of this script and of the Blender/Twinmotion steps.
+MEASURED = {"primary": 3.7, "busway": 7.4, "tertiary": 8.1, "residential": 5.6, "service": 5.4, "cycleway": 3.3}
 WIDTH = {
     "primary": 9.0,          # Hengelosestraat (2 lanes + markings)
     "secondary": 7.5, "tertiary": 6.5,

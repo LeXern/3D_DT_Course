@@ -94,6 +94,17 @@ Output: `New_building_Horst_3D.blend` and `New_building_Horst_3D.fbx` (Z up).
 
 ![The 0.3 m road slabs in Blender, aligned with the 3DBAG campus from A1](figures/track-a/a4_roads_3d_with_3dbag.jpg)
 
+![Measuring road widths on aerial imagery in QGIS (16 Dec): the Hengelosebaan busway, 7.4 m](figures/track-a/a4_qgis_width_measurement.jpg)
+
+| Road type | Example | Measured (m) | Estimate used in the model (m) |
+|---|---|---|---|
+| primary | Hengelosestraat, one one-way carriageway | 3.7 | 9.0 |
+| busway | Hengelosebaan | 7.4 | 6.5 |
+| tertiary | Horstlindelaan | 8.1 | 6.5 |
+| residential | De Zul | 5.6 | 5.5 |
+| service | parking aisle | 5.4 | 4.0 |
+| cycleway | Hengelosestraat cycle path | 3.3 | 3.0 |
+
 Code: [`figures/track-a/code/ex4/`](figures/track-a/code/ex4/). Output: `project_boundary.shp`, `parking.shp`, `roads_main/local/service/cycle/foot.shp` (RD New), `UT_campus_road_network.blend` and `.fbx` (X forward, Z up).
 
 **Reflection**
@@ -101,7 +112,7 @@ Code: [`figures/track-a/code/ex4/`](figures/track-a/code/ex4/). Output: `project
 - **What did you do?**
   I drew a boundary slightly larger than the campus (4.1 km²), downloaded the OSM data inside it (1,191 highway lines with 117 fields, 159 parking features), kept 146 parking polygons, clipped the lines, reprojected them to RD New **before** buffering, and buffered each road type with half its width (flat caps): primary 9 m, tertiary 6.5 m, residential/unclassified 5.5 m, service 4 m, cycleway and track 3 m, footway and path 2 m. In Blender every layer became a 0.3 m slab with Smart UV and outward normals, and I exported FBX.
 - **What did you struggle with, and how did you solve it?**
-  The main Overpass server (behind QuickOSM) answered "502, at capacity" all evening, so I switched to a public Overpass mirror; the result is the same OSM data. Instead of selecting each road by hand with expressions, I used one width table per `highway` type, which is faster and documents my assumptions; two types (construction, platform) got no width on purpose. Overlapping buffers at junctions gave internal faces, so I dissolved each road group before exporting. I also placed the slabs with the A1 origin (X 256084.278, Y 473560.191) and the ground at ≈31 m NAP, so roads and 3DBAG buildings line up for Twinmotion. The widths are my estimates, not measured values; BGT road polygons would be more accurate.
+  The main Overpass server (behind QuickOSM) answered "502, at capacity" all evening, so I switched to a public Overpass mirror; the result is the same OSM data. Instead of selecting each road by hand with expressions, I used one width table per `highway` type, which is faster and documents my assumptions; two types (construction, platform) got no width on purpose. Overlapping buffers at junctions gave internal faces, so I dissolved each road group before exporting. I also placed the slabs with the A1 origin (X 256084.278, Y 473560.191) and the ground at ≈31 m NAP, so roads and 3DBAG buildings line up for Twinmotion. The widths were first my estimates. On 16 Dec I measured them as the tutorial asks, with the QGIS Measure Line tool on aerial imagery (Esri World Imagery), one sample per type (table above; `road_width_measurements_16dec.csv`). Residential and cycleway roads were close to my estimates, while tertiary, busway and service roads were 1–1.6 m wider. The big error is the primary road: OSM maps Hengelosestraat as two one-way carriageways of 3.7 m each, and I buffered each one by 9 m, so the model makes it far too wide. Unclassified roads, footways and paths are not measured, because I found no clear spot outside the tree cover. The 3D model in A4/A5 still uses the estimates: rebuilding means rerunning the buffer script and the Blender and Twinmotion steps, and I did not do that before the deadline. The `MEASURED` table in the script is ready for that rebuild. BGT road polygons would be more accurate still.
 - **How useful is it for your own digital twin? Will you use it in your final?**
   Partly. As 3D geometry, roads are only context in my twin. But the OSM cycle paths and the buffer logic are exactly what I need to cut the bike loop into **road-segment blocks** for validation (indicator I1), and the OSM licence (ODbL, attribution and share-alike) is now in my data inventory.
 
