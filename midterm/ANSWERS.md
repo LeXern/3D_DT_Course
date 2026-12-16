@@ -2,9 +2,9 @@
 
 **Student name:** Sachin Ravi (S-3563545), MSc M-GEO (GeoAI)
 **Date:** 16 December 2026
-**Case study:** a 3D PM2.5 digital twin of a test site on the University of Twente campus, based on my MSc thesis *Fusing static, bicycle and UAV low-cost sensors: effects on PM2.5 prediction error and uncertainty*.
+**Case study:** a 3D PM2.5 digital twin of a site on the University of Twente campus, based on my MSc thesis *Fusing static, bicycle and UAV low-cost sensors: effects on PM2.5 prediction error and uncertainty*.
 
-> This is a plan, not results. The data I already have: a test campaign (13 Nov 2026: drone profiles, bike, two nodes, a background unit) and a co-location with RIVM (16 Nov). The four thesis sessions have not been flown yet. So I build the twin on the test campaign first, and it must work with **one session and one flight**. I need the coordinator's approval to use thesis data (asked on 16 Dec). If I do not get it, I use open data only.
+> This is a plan, not results. The data I already have: a test campaign (13 Nov 2026: drone profiles, bike, two nodes, a background unit), a co-location with RIVM (16 Nov) and a main campaign (16 Dec 2026: drone profiles, bike, six nodes, a background unit). Three out of four thesis sessions have not been flown yet. So I build the twin on the test campaign and the one main campaign first. I need the coordinator's approval to use thesis data (asked on 16 Dec). If I do not get it, I use open data only.
 
 ## Preparation: existing Digital Twins
 
@@ -36,15 +36,15 @@
 
 ## 1. Decision Making
 
-### 1.1 Your study case
+### 1.1 Study case
 
-**Study case:** an open area of about 120 × 210 m on the UT campus, inside a 543 m bicycle loop. Drienerlolaan (traffic) is on the west, a cycle path on the south, water on the east, and rows of trees around it. Inside are four UAV profile columns (U1–U4), six static nodes (S1–S4 next to the columns; S5–S6 kept apart for validation) and a background unit (N).
+An open area of about 120 × 210 m on the UT campus, inside a 543 m bicycle loop. Drienerlolaan (traffic) is on the west, a cycle path on the south, water on the east, and rows of trees around it. Inside are four UAV profile columns (U1–U4), six static nodes (S1–S4 next to the columns; S5–S6 kept apart for validation) and a background unit (N).
 
 ![Area of interest with the campaign layout](figures/aoi.png)
 
-*Why this area?* It is my thesis site, so the twin answers a real question with data I collect myself, and I am allowed to do fieldwork there. A busy road, open grass, water and tall trees make PM2.5 change across the site and with height. The main 3D obstacles are **trees, not buildings** (section 3.6). The project fits in 9 weeks, and the method can be used at other sites.
+*Why this area?* This is my thesis site, so the twin answers a real question with data I collect myself, and I am allowed to do fieldwork there. A busy road, open grass, water and tall trees make PM2.5 change across the site and with height. The main 3D obstacles are **trees, not buildings** (section 3.6). The project fits in 9 weeks, and the method can be used at other sites.
 
-**What is your Digital Twin goal?**
+**What is your Digital Twin's goal?**
 
 To show how well PM2.5 can be mapped **at ground level and at height** with each combination of low-cost platforms (static nodes, bicycle, UAV), and **where the map is still uncertain**, so the next campaign can be planned on evidence.
 
